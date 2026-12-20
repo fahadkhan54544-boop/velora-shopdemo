@@ -237,7 +237,7 @@ if(collections&&sec){collections.parentNode.insertBefore(sec,collections);}
 var links=document.querySelector('header .links');
 if(links&&!links.querySelector('a[href="#jackets"]')){var a=document.createElement('a');a.href='#jackets';a.textContent='Jackets';links.insertBefore(a,links.children[2]||null);}
 track.innerHTML=J.map(function(j,i){return '<button type="button" class="jacket" data-i="'+i+'" data-colour="'+j.colour+'" aria-pressed="false" aria-label="Preview '+j.name+', $'+j.price+'"><span class="jacket-sway" style="--d:'+(-i*0.7)+'s"><span class="jacket-3d">'+jacketSvg(j,i)+'</span><span class="jacket-label">'+j.colour+'</span></span></button>';}).join('');
-try{J.forEach(function(j,i){if(!products.some(function(p){return p.id===j.id;})){products.push({id:j.id,name:j.name,cat:'Jackets',price:j.price,was:j.was,tag:'NEW',desc:j.desc,img:'data:image/svg+xml;utf8,'+encodeURIComponent(jacketSvg(j,i))});}});}catch(e){}
+try{J.forEach(function(j,i){if(!products.some(function(p){return p.id===j.id;})){products.push({id:j.id,name:j.name,cat:'Jackets',price:j.price,was:j.was,tag:'NEW',desc:j.desc,img:'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(jacketSvg(j,i))))});}});}catch(e){}
 var nameEl=document.getElementById('railName'),descEl=document.getElementById('railDesc'),priceEl=document.getElementById('railPrice'),wasEl=document.getElementById('railWas'),addBtn=document.getElementById('railAdd');
 var current=null,locked=null;
 function activate(i){current=i;var j=J[i];track.classList.add('has-active');sec.classList.add('has-active');sec.classList.toggle('light',!!j.lightBg);sec.style.backgroundColor=j.bg;
