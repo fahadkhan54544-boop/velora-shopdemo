@@ -250,7 +250,7 @@ Array.prototype.forEach.call(track.children,function(b,i){
 b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&locked===null){activate(i);}});
 b.addEventListener('focus',function(){if(locked===null){activate(i);}});
 b.addEventListener('click',function(){if(locked===i){locked=null;clear();}else{locked=i;activate(i);}});});
-track.addEventListener('mouseleave',function(){if(locked===null){clear();}});
+sec.addEventListener('mouseleave',function(){if(locked===null){clear();}});
 addBtn.addEventListener('click',function(){if(current===null){return;}var j=J[current];
 try{cart.set(j.id,(cart.get(j.id)||0)+1);renderCart();toast('✓ '+j.name+' added to cart');openCart();}catch(e){}});
 var header=document.querySelector('header');
