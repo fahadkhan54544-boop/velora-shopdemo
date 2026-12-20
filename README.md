@@ -1,4 +1,4 @@
-# Amber & Oak — Premium Storefront Preview
+# House of Saleem — Premium Storefront Preview
 
 Original luxury-cozy e-commerce storefront preview (no third-party store branding, text or product imagery copied). Built as a single `index.html` — no build step.
 
