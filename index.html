@@ -260,3 +260,107 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
 </body>
 </html>
+<!-- Mobile polish (390px) + Stripe test checkout -->
+<section class="test-checkout" id="test-checkout" aria-labelledby="test-checkout-title">
+  <div class="test-checkout-card">
+    <div>
+      <p class="kicker">Stripe checkout</p>
+      <h2 id="test-checkout-title">Try the test checkout</h2>
+      <p class="test-checkout-note">Opens Stripe checkout for a $100 test purchase. This is separate from the demo cart above.</p>
+    </div>
+    <a class="stripe-btn" href="https://buy.stripe.com/5kQ8wO5hh0bN9MnfoK1VK00" target="_blank" rel="noopener noreferrer">Test Checkout $100</a>
+  </div>
+</section>
+<style>
+.test-checkout{max-width:1220px;margin:auto;padding:0 22px 72px}
+.test-checkout-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:#fff;border:1px solid #ead9c2;border-radius:28px;padding:30px;box-shadow:0 24px 60px rgba(63,39,20,.10)}
+.test-checkout-card h2{font-size:38px;line-height:1.08;margin:8px 0 10px}
+.test-checkout-note{color:#6b5847;line-height:1.6;max-width:560px}
+.stripe-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 28px;border-radius:999px;background:#635bff;color:#fff;font-weight:900;text-decoration:none;box-shadow:0 16px 34px rgba(99,91,255,.28);white-space:nowrap}
+.stripe-btn:hover{background:#554ee8}
+.stripe-btn-drawer{width:100%;margin-top:12px}
+html.phone body{transform:none!important}
+html.phone .floaters{display:flex;right:calc(50% - 181px)}
+html.phone .drawer{width:390px;max-width:100vw}
+@container (max-width:620px){
+  section[id]{scroll-margin-top:126px}
+  .nav{padding:10px 14px 6px;row-gap:4px}
+  header.scrolled .nav{padding-top:8px;padding-bottom:5px}
+  .logo{font-size:25px}
+  .cart-btn{min-height:44px;padding:10px 17px}
+  .links{gap:16px;font-size:14px;padding:2px 0 7px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 89%,transparent);mask-image:linear-gradient(90deg,#000 89%,transparent)}
+  .links::-webkit-scrollbar{display:none}
+  .links a{padding:8px 1px;white-space:nowrap}
+  .hero{padding:26px 18px 36px;gap:28px}
+  .eyebrow{font-size:11px;letter-spacing:.11em;padding:8px 12px;line-height:1.45}
+  h1{font-size:43px;line-height:1.02}
+  .lede{font-size:16px;line-height:1.62}
+  .cta{display:grid;grid-template-columns:1fr;gap:10px}
+  .cta .btn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;padding:14px 18px;text-align:center}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+  .stat{min-width:0}
+  .stat b{font-size:21px}
+  .stat span{display:block;font-size:10px;letter-spacing:.07em;line-height:1.4}
+  .stage{min-height:440px}
+  .hero-card{inset:6px 2px 42px;border-radius:26px}
+  .chip{padding:10px 12px;font-size:13px;border-radius:16px;max-width:72%}
+  .chip.a,.chip.c{display:none}
+  .chip.b{top:14px;right:8px;left:auto}
+  .hero-price{left:16px;right:108px;bottom:16px}
+  .hero-price h3{font-size:26px;line-height:1.12}
+  .ring{width:84px;height:84px;right:8px;bottom:4px;font-size:11px}
+  section{padding:48px 18px}
+  .head{gap:14px;margin-bottom:24px}
+  .head h2,section h2{font-size:34px;line-height:1.08}
+  .kicker{letter-spacing:.13em;line-height:1.5}
+  .collection{height:300px}
+  .filters{gap:8px}
+  .filter{min-height:44px;padding:10px 16px}
+  .card-img{height:230px}
+  .card-body{padding:18px}
+  .price-row{gap:12px;flex-wrap:wrap}
+  .price-row button{min-height:48px;padding:12px 18px}
+  .banner{margin:0 18px;padding:30px 20px;border-radius:26px}
+  .banner h2{font-size:34px;line-height:1.1}
+  .countdown{gap:8px}
+  .time{min-width:0;flex:1;padding:12px 6px}
+  .story{gap:24px}
+  .story img{height:300px;border-radius:26px}
+  .quote{padding:22px}
+  .wa-section{padding:26px 20px;border-radius:26px;gap:24px}
+  .wa-section h2{font-size:34px;line-height:1.1}
+  .wa-section .btn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+  .phone{max-width:100%}
+  .foot{padding:42px 18px 104px;gap:28px}
+  .rail-section{padding:48px 0 52px}
+  .rail-head{padding:0 18px;display:block}
+  .rail-head h2{font-size:34px;line-height:1.08}
+  .rail-eyebrow{letter-spacing:.15em;line-height:1.55}
+  .rail-hint{margin-top:12px;font-size:15px;line-height:1.58;max-width:100%}
+  .rail-stage{margin-top:8px}
+  .rail-bar{left:6px;right:6px;top:24px}
+  .rail-track{padding:16px 18px 30px;gap:8px;scroll-padding-left:18px}
+  .jacket{flex:0 0 60%;min-width:0;scroll-snap-align:center}
+  .rail-track.has-active .jacket.active{transform:scale(1.05) translateY(4px)}
+  .jacket-label{margin-top:10px;padding:0 6px;font-size:11px;letter-spacing:.09em;line-height:1.45;min-height:32px}
+  .rail-floor{margin-top:-28px}
+  .rail-preview{margin:14px 18px 0;padding:20px;display:block}
+  .rail-preview h3{font-size:26px;line-height:1.15}
+  .rail-buy{margin-top:16px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  #railAdd{min-height:50px;padding:13px 20px;margin-top:0}
+  .test-checkout{padding:0 18px 54px}
+  .test-checkout-card{display:block;padding:24px 20px;border-radius:26px}
+  .test-checkout-card h2{font-size:32px}
+  .stripe-btn{width:100%;min-height:54px;margin-top:18px;white-space:normal;text-align:center}
+}
+@media (max-width:620px){
+  .floaters{right:12px;bottom:12px;gap:8px}
+  .float-btn{width:50px;height:50px}
+  .drawer{width:min(390px,100vw)}
+  .toast{width:calc(100vw - 32px);text-align:center;bottom:16px}
+  .modal{padding:12px}
+}
+</style>
+<script>
+(function(){var tc=document.getElementById('test-checkout'),main=document.querySelector('main');if(tc&&main){main.appendChild(tc);}var foot=document.querySelector('.drawer-foot'),btn=tc?tc.querySelector('.stripe-btn'):null;if(foot&&btn){var clone=btn.cloneNode(true);clone.classList.add('stripe-btn-drawer');if(foot.lastElementChild){foot.insertBefore(clone,foot.lastElementChild);}else{foot.appendChild(clone);}}})();
+</script>
