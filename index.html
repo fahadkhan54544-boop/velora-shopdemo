@@ -142,5 +142,121 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 function tick(){const end=new Date();end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-Date.now())/1000));const pad=n=>String(n).padStart(2,'0');hh.textContent=pad(Math.floor(s/3600));mm.textContent=pad(Math.floor(s%3600/60));ss.textContent=pad(s%60)}tick();setInterval(tick,1000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();modal.classList.remove('open')}});
 </script>
+<!-- Luxury sticky glass header + 3D jacket rail: hover/tap a jacket and the section takes its colour -->
+<style>
+html,body{overflow-x:clip}
+header{position:sticky;top:0;z-index:80;background:rgba(247,239,228,.72);backdrop-filter:blur(20px) saturate(1.55);-webkit-backdrop-filter:blur(20px) saturate(1.55);border-bottom:1px solid rgba(185,111,46,.28);transition:background .35s ease,box-shadow .35s ease}
+header.scrolled{background:rgba(255,250,242,.86);box-shadow:0 18px 45px rgba(70,42,15,.20)}
+header .nav{transition:padding .35s ease}
+header.scrolled .nav{padding-top:10px;padding-bottom:10px}
+section[id]{scroll-margin-top:104px}
+.rail-section{max-width:none;margin:0;padding:78px 22px 86px;color:#f7efe4;background-color:#241610;background-image:radial-gradient(920px 500px at 50% -90px,rgba(255,216,150,.34),transparent 65%),linear-gradient(165deg,rgba(255,255,255,.10),rgba(0,0,0,.34) 72%);transition:background-color .85s ease,color .6s ease;overflow:hidden;position:relative}
+.rail-section.light{color:#2b1d12}
+.rail-inner{max-width:1220px;margin:auto;position:relative;z-index:1}
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.rail-eyebrow{font-size:12px;font-weight:900;letter-spacing:.24em;margin:0 0 12px;opacity:.85}
+.rail-head h2{font-family:Fraunces,serif;font-size:clamp(38px,5vw,60px);line-height:1.02;margin:0;max-width:620px}
+.rail-hint{max-width:330px;line-height:1.6;margin:0;opacity:.88}
+.rail-stage{position:relative;margin-top:14px;perspective:1300px}
+.rail-stage:before{content:"";position:absolute;inset:-10px 4% auto;height:340px;background:radial-gradient(50% 100% at 50% 0,rgba(255,232,190,.28),transparent 70%);pointer-events:none}
+.rail-bar{position:absolute;left:-8px;right:-8px;top:30px;height:10px;border-radius:99px;background:linear-gradient(180deg,#f6dda6,#b07c33 55%,#6e4517);box-shadow:0 12px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.75);z-index:0}
+.rail-bar:before,.rail-bar:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,#ffe9b8,#a9742f 70%);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.rail-bar:before{left:-8px}.rail-bar:after{right:-8px}
+.rail-track{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;padding:22px 14px 42px;scroll-snap-type:x proximity;scrollbar-width:none;transform-style:preserve-3d;position:relative;z-index:1}
+.rail-track::-webkit-scrollbar{display:none}
+.jacket{flex:1 1 0;min-width:146px;background:none;border:0;padding:0;color:inherit;cursor:pointer;scroll-snap-align:center;position:relative;z-index:1;-webkit-tap-highlight-color:transparent;transition:opacity .55s ease,filter .55s ease,transform .65s cubic-bezier(.2,.9,.25,1.18);transform-origin:50% 40px}
+.jacket-sway{display:block;transform-origin:50% 34px;animation:jacketSway 5.4s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes jacketSway{from{transform:rotate(-1.6deg) rotateY(-6deg)}to{transform:rotate(1.6deg) rotateY(6deg)}}
+.jacket-3d{display:block;transform-style:preserve-3d;transition:transform .6s ease,filter .6s ease;filter:drop-shadow(0 24px 22px rgba(0,0,0,.36))}
+.jacket svg{width:100%;height:auto;display:block;overflow:visible}
+.jacket-label{display:block;margin-top:4px;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.rail-track.has-active .jacket{opacity:.32;filter:saturate(.5) brightness(.72);transform:scale(.92) translateY(8px)}
+.rail-track.has-active .jacket.active{opacity:1;filter:none;transform:scale(1.14) translateY(14px);z-index:6}
+.jacket.active .jacket-sway{animation-play-state:paused}
+.jacket.active .jacket-3d{transform:rotateY(-9deg) rotateX(2deg) translateZ(54px);filter:drop-shadow(0 42px 36px rgba(0,0,0,.52))}
+.jacket:focus-visible{outline:3px solid #e9bd72;outline-offset:6px;border-radius:18px}
+.rail-floor{height:34px;margin:-30px 6% 0;border-radius:50%;background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.42),transparent 70%)}
+.rail-preview{max-width:780px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.34);border-radius:26px;padding:22px 26px;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);transform:translateY(10px);opacity:.94;transition:transform .55s ease,opacity .55s ease,box-shadow .55s ease,background .55s ease}
+.rail-section.light .rail-preview{background:rgba(255,255,255,.58);border-color:rgba(90,60,25,.25)}
+.rail-section.has-active .rail-preview{transform:none;opacity:1;box-shadow:0 30px 60px rgba(0,0,0,.30)}
+.rail-sample{font-size:10px;font-weight:900;letter-spacing:.2em;padding:5px 9px;border:1px solid currentColor;border-radius:99px;opacity:.85}
+.rail-preview h3{font-family:Fraunces,serif;font-size:30px;margin:10px 0 6px}
+.rail-preview p{margin:0;line-height:1.55;opacity:.88;max-width:430px}
+.rail-buy{text-align:right}
+.rail-price strong{font-family:Fraunces,serif;font-size:34px}
+.rail-price s{margin-left:9px;opacity:.7}
+#railAdd{margin-top:12px;border:0;border-radius:99px;padding:14px 22px;background:#fff8ec;color:#2b1d12;font-weight:900;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:transform .25s ease,opacity .25s ease}
+#railAdd:hover:not(:disabled){transform:translateY(-2px)}
+#railAdd:disabled{opacity:.45;cursor:default}
+@container (max-width:900px){header .nav{flex-wrap:wrap;row-gap:4px;padding:12px 16px 8px}header.scrolled .nav{padding-top:10px;padding-bottom:6px}header .links{display:flex;order:3;width:100%;overflow-x:auto;gap:20px;padding:6px 2px 8px;white-space:nowrap;scrollbar-width:none}header .links::-webkit-scrollbar{display:none}header .links a{flex:none}header .pill{display:none}section[id]{scroll-margin-top:132px}}
+@container (max-width:620px){.rail-section{padding:58px 0 66px}.rail-head{padding:0 18px;display:block}.rail-head h2{font-size:39px}.rail-hint{margin-top:14px}.rail-track{padding:22px 20px 44px;gap:2px}.jacket{flex:0 0 56%;min-width:0}.rail-preview{margin:16px 16px 0;padding:20px}.rail-buy{text-align:left}.rail-preview h3{font-size:27px}}
+@media (prefers-reduced-motion:reduce){.jacket-sway{animation:none}.jacket,.jacket-3d,.rail-preview,header{transition:none}}
+</style>
+<section id="jackets" class="rail-section" aria-label="Jacket rail products">
+  <div class="rail-inner">
+    <div class="rail-head">
+      <div><p class="rail-eyebrow">✦ THE JACKET RAIL · SAMPLE PRODUCTS</p><h2>Seven jackets, hanging in colour.</h2></div>
+      <p class="rail-hint">Hover or tap a jacket — it steps forward and the whole room takes its colour. Swipe the rail on your phone.</p>
+    </div>
+    <div class="rail-stage">
+      <div class="rail-bar" aria-hidden="true"></div>
+      <div class="rail-track" id="railTrack"></div>
+      <div class="rail-floor" aria-hidden="true"></div>
+    </div>
+    <div class="rail-preview" id="railPreview" aria-live="polite">
+      <div><span class="rail-sample">SAMPLE</span><h3 id="railName">Hover or tap a jacket</h3><p id="railDesc">Brown, cream, navy, grey, black, blue and burgundy — each one previewed in its own colour.</p></div>
+      <div class="rail-buy"><div class="rail-price"><strong id="railPrice"></strong><s id="railWas"></s></div><button type="button" id="railAdd" disabled>Add to cart</button></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+var J=[
+{id:101,name:'Cognac Brown Jacket',colour:'Brown',price:289,was:360,desc:'Warm cognac suede-look jacket with gold-tone buttons.',base:'#8a5632',dark:'#5d3820',light:'#bd8654',bg:'#6e4525'},
+{id:102,name:'Cream Tailored Blazer',colour:'Cream',price:249,was:310,desc:'Soft cream tailoring with a clean, light finish.',base:'#e9dcc0',dark:'#bfa87e',light:'#fff6e0',bg:'#d8c49c',lightBg:true},
+{id:103,name:'Navy Wool Jacket',colour:'Navy',price:319,was:395,desc:'Deep navy wool-look jacket, sharp over anything.',base:'#27436e',dark:'#15263f',light:'#4a6da3',bg:'#1d3357'},
+{id:104,name:'Grey Herringbone Jacket',colour:'Grey',price:229,was:285,desc:'Stone-grey herringbone feel with a relaxed shoulder.',base:'#858b94',dark:'#545a62',light:'#b8bec7',bg:'#666d76'},
+{id:105,name:'Black Leather Jacket',colour:'Black',price:399,was:480,desc:'Black leather-look statement jacket with a soft sheen.',base:'#2c2c30',dark:'#0f0f11',light:'#5a5a62',bg:'#1b1b1e'},
+{id:106,name:'Azure Blue Blazer',colour:'Blue',price:259,was:325,desc:'Bright azure blue blazer — hover and the room turns blue.',base:'#3573b8',dark:'#1f4c82',light:'#74a9dc',bg:'#2b639f'},
+{id:107,name:'Burgundy Velvet Jacket',colour:'Burgundy',price:279,was:350,desc:'Rich burgundy velvet-look jacket for evening polish.',base:'#7c2d3e',dark:'#4a1925',light:'#ab5568',bg:'#652535'}];
+function jacketSvg(j,i){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="'+j.name+' hanging on a hanger"><defs><linearGradient id="jg'+i+'" x1="0" x2="1"><stop offset="0" stop-color="'+j.dark+'"/><stop offset=".45" stop-color="'+j.base+'"/><stop offset=".72" stop-color="'+j.light+'"/><stop offset="1" stop-color="'+j.dark+'"/></linearGradient></defs>'
++'<path d="M100 46 V32 a10 10 0 1 1 10-10" fill="none" stroke="#dcb96f" stroke-width="5" stroke-linecap="round"/>'
++'<path d="M100 46 L32 86 Q100 68 168 86" fill="none" stroke="#caa25e" stroke-width="6" stroke-linecap="round"/><path d="M40 84 H160" stroke="#a97f3d" stroke-width="4" stroke-linecap="round"/>'
++'<path d="M70 74 L38 88 L20 226 L46 230 L54 168 L56 258 Q100 268 144 258 L146 168 L154 230 L180 226 L162 88 L130 74 Q100 88 70 74 Z" fill="url(#jg'+i+')" stroke="'+j.dark+'" stroke-width="2"/>'
++'<path d="M78 78 L100 152 L122 78 Q100 90 78 78 Z" fill="#f5edda"/>'
++'<path d="M70 74 L100 152 L82 80 Z" fill="'+j.dark+'" opacity=".82"/><path d="M130 74 L100 152 L118 80 Z" fill="'+j.dark+'" opacity=".62"/>'
++'<path d="M68 72 Q100 92 132 72 L123 62 Q100 75 77 62 Z" fill="'+j.dark+'"/>'
++'<path d="M100 152 V260" stroke="'+j.dark+'" stroke-width="2" stroke-dasharray="5 5" opacity=".65"/>'
++'<circle cx="100" cy="178" r="5" fill="#dcb96f" stroke="'+j.dark+'"/><circle cx="100" cy="206" r="5" fill="#dcb96f" stroke="'+j.dark+'"/><circle cx="100" cy="234" r="5" fill="#dcb96f" stroke="'+j.dark+'"/>'
++'<rect x="63" y="212" width="25" height="7" rx="3.5" fill="'+j.dark+'" opacity=".55"/><rect x="112" y="212" width="25" height="7" rx="3.5" fill="'+j.dark+'" opacity=".55"/>'
++'<path d="M56 100 L60 252" stroke="rgba(0,0,0,.20)" stroke-width="7"/><path d="M142 100 L140 252" stroke="rgba(255,255,255,.20)" stroke-width="7"/>'
++'<path d="M60 248 Q100 257 140 248" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="5 5"/></svg>';}
+var sec=document.getElementById('jackets'),track=document.getElementById('railTrack');
+var collections=document.getElementById('collections');
+if(collections&&sec){collections.parentNode.insertBefore(sec,collections);}
+var links=document.querySelector('header .links');
+if(links&&!links.querySelector('a[href="#jackets"]')){var a=document.createElement('a');a.href='#jackets';a.textContent='Jackets';links.insertBefore(a,links.children[2]||null);}
+track.innerHTML=J.map(function(j,i){return '<button type="button" class="jacket" data-i="'+i+'" data-colour="'+j.colour+'" aria-pressed="false" aria-label="Preview '+j.name+', $'+j.price+'"><span class="jacket-sway" style="--d:'+(-i*0.7)+'s"><span class="jacket-3d">'+jacketSvg(j,i)+'</span><span class="jacket-label">'+j.colour+'</span></span></button>';}).join('');
+try{J.forEach(function(j,i){if(!products.some(function(p){return p.id===j.id;})){products.push({id:j.id,name:j.name,cat:'Jackets',price:j.price,was:j.was,tag:'NEW',desc:j.desc,img:'data:image/svg+xml;utf8,'+encodeURIComponent(jacketSvg(j,i))});}});}catch(e){}
+var nameEl=document.getElementById('railName'),descEl=document.getElementById('railDesc'),priceEl=document.getElementById('railPrice'),wasEl=document.getElementById('railWas'),addBtn=document.getElementById('railAdd');
+var current=null,locked=null;
+function activate(i){current=i;var j=J[i];track.classList.add('has-active');sec.classList.add('has-active');sec.classList.toggle('light',!!j.lightBg);sec.style.backgroundColor=j.bg;
+Array.prototype.forEach.call(track.children,function(b,k){b.classList.toggle('active',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');});
+nameEl.textContent=j.name;descEl.textContent=j.desc;priceEl.textContent='$'+j.price;wasEl.textContent='$'+j.was;addBtn.disabled=false;addBtn.textContent='Add to cart · $'+j.price;}
+function clear(){current=null;track.classList.remove('has-active');sec.classList.remove('has-active','light');sec.style.backgroundColor='';
+Array.prototype.forEach.call(track.children,function(b){b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+nameEl.textContent='Hover or tap a jacket';descEl.textContent='Brown, cream, navy, grey, black, blue and burgundy — each one previewed in its own colour.';priceEl.textContent='';wasEl.textContent='';addBtn.disabled=true;addBtn.textContent='Add to cart';}
+Array.prototype.forEach.call(track.children,function(b,i){
+b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&locked===null){activate(i);}});
+b.addEventListener('focus',function(){if(locked===null){activate(i);}});
+b.addEventListener('click',function(){if(locked===i){locked=null;clear();}else{locked=i;activate(i);}});});
+track.addEventListener('mouseleave',function(){if(locked===null){clear();}});
+addBtn.addEventListener('click',function(){if(current===null){return;}var j=J[current];
+try{cart.set(j.id,(cart.get(j.id)||0)+1);renderCart();toast('✓ '+j.name+' added to cart');openCart();}catch(e){}});
+var header=document.querySelector('header');
+function onScroll(){if(header){header.classList.toggle('scrolled',window.scrollY>24);}}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
 </body>
 </html>
