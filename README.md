@@ -1,14 +1,1 @@
-# Virsa-e-Saleem Clothing — Premium Storefront Preview
-
-![Virsa-e-Saleem Clothing hanger logo](virsa-e-saleem-hanger-logo-grey-transparent.png)
-
-Virsa-e-Saleem Clothing storefront preview in silver and grey, mobile-first, with sample products. Preview only — no checkout. Built as a single `index.html` — no build step.
-
-- **Live preview:** https://hs.velorawebstores.com
-- **Vercel:** https://velora-shopdemo.vercel.app
-
-## Features
-- Virsa-e-Saleem Clothing transparent grey hanger logo in header, hero, footer and favicon
-- Silver/grey mobile-first layout, responsive on desktop
-- Sample products with sample prices
-- No checkout, cart or payment flow
+# Virsa-e-Saleem Clothing — Luxury Unstitched Fabric Suits <br><br> ![Virsa-e-Saleem Clothing hanger logo](virsa-e-saleem-hanger-logo-grey-transparent.png) <br><br> Virsa-e-Saleem Clothing is an unstitched clothing brand. This storefront preview presents luxury unstitched fabric suits (2-piece and 3-piece shirt, dupatta and trouser fabrics) in an aesthetic silver/grey view, mobile-first, with sample products labelled as sample. Preview only — no checkout. Built as a single index.html — no build step. <br><br> - **Live preview:** https://hs.velorawebstores.com <br> - **Vercel:** https://velora-shopdemo.vercel.app <br><br> ## Features <br><br> - Unstitched fabric suit copy and sample products (wash and wear, cotton, boski blend, linen, khaddar, chiffon) <br> - 3D background elements: floating silver orbs, rotating rings, glass shards and a perspective floor grid <br> - Smooth animations: scroll reveal, fabric sheen, marquee, pointer-tilt 3D fabric stage, reduced-motion support <br> - 3D buttons with layered shadows, shine sweep and press-down active state <br> - Luxury silver/grey aesthetic, mobile-first layout, responsive on desktop <br> - Transparent grey hanger logo in header, hero, about, footer and favicon <br> - Sample products with sample prices, clearly labelled <br> - No checkout, cart or payment flow
