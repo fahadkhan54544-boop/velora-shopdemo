@@ -127,3 +127,30 @@ search.addEventListener('input',function(){var q=search.value.trim().toLowerCase
 })();
 </script>
 <style>@media(max-width:560px){header h1{font-size:19px}header .tag{font-size:10px}header .sample{max-width:62px;text-align:center;line-height:1.25}}</style>
+<style>#menuCards{display:block!important}@media(max-width:560px){header{grid-template-columns:46px 1fr auto;padding:9px 10px}header img{width:30px;height:30px}header h1{font-size:16.5px}header .tag{font-size:9px}header .sample{font-size:8.5px;max-width:54px;padding:5px 6px}#burger{width:44px;height:44px}}</style>
+<script>
+(function(){
+var menu=document.getElementById('menu'),cards=document.getElementById('menuCards'),scrim=document.getElementById('scrim');
+if(cards.querySelector('.cat'))return;
+cards.innerHTML='';
+function close(){menu.classList.remove('open');if(scrim)scrim.classList.remove('show');document.body.style.overflow=''}
+[['Shawls','shawls'],['Suits','suits'],['Waistcoats','waistcoats'],['Coats','coats']].forEach(function(cat){
+ var wrap=document.createElement('div');wrap.className='cat';
+ var head=document.createElement('button');head.className='cat-head';head.innerHTML='<span>'+cat[0]+'</span><span>+</span>';
+ var panel=document.createElement('div');panel.className='cat-panel';
+ document.querySelectorAll('#'+cat[1]+' .card').forEach(function(card){
+  var img=card.querySelector('img'),name=card.querySelector('h3'),desc=card.querySelector('p'),price=card.querySelector('.price');
+  var b=document.createElement('button');b.className='prod';b.dataset.name=((name?name.textContent:'')+' '+cat[0]).toLowerCase();
+  b.innerHTML='<img src="'+(img?img.src:'')+'" alt=""><span style="flex:1"><b>'+(name?name.textContent:'')+'</b><small>'+(desc?desc.textContent:'')+'</small></span><em>'+(price?price.textContent:'')+'</em>';
+  b.onclick=function(){close();card.scrollIntoView({behavior:'smooth',block:'center'});card.style.outline='3px solid #e8edf5';setTimeout(function(){card.style.outline=''},2200)};
+  panel.appendChild(b);
+ });
+ head.onclick=function(){var was=wrap.classList.contains('open');cards.querySelectorAll('.cat').forEach(function(x){x.classList.remove('open')});if(!was)wrap.classList.add('open')};
+ wrap.appendChild(head);wrap.appendChild(panel);cards.appendChild(wrap);
+});
+var quick=document.createElement('div');quick.className='quick';quick.innerHTML='<a href="#most-selling">Most Selling</a><a href="#new-arrivals">New Arrivals</a><a href="#about">About</a>';
+quick.querySelectorAll('a').forEach(function(a){a.onclick=close});menu.appendChild(quick);
+var search=document.getElementById('drawerSearch');
+if(search)search.addEventListener('input',function(){var q=search.value.trim().toLowerCase();cards.querySelectorAll('.cat').forEach(function(cat){var any=false;cat.querySelectorAll('.prod').forEach(function(p){var show=!q||p.dataset.name.indexOf(q)>-1;p.style.display=show?'flex':'none';if(show)any=true});cat.style.display=any?'block':'none';cat.classList.toggle('open',!!q&&any)})});
+})();
+</script>
