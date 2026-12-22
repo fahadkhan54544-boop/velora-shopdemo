@@ -1,8 +1,8 @@
-# Fahad Bin Saleem — Premium Storefront Preview
+# House of Saleem — Premium Storefront Preview
 
 Original luxury-cozy e-commerce storefront preview (no third-party store branding, text or product imagery copied). Built as a single `index.html` — no build step.
 
-- **Live preview:** https://shopdemo.velorawebstores.com
+- **Live preview:** https://hs.velorawebstores.com
 - **Vercel:** https://velora-shopdemo.vercel.app
 - **Phone check:** append `?phone=1` to preview the 390px layout
 
