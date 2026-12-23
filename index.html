@@ -255,3 +255,30 @@ choose(0);
 }
 build();
 })();</script>
+<script id="railHoverFix">(function(){
+/* Final hover behaviour, superseding the fixed-zone pointermove above (this capture-phase listener stops that one running): the panel actually under the cursor opens, but only on a real cursor move and only once the cursor is well inside that panel, not on its moving edge. A panel sliding under a still cursor as it expands therefore cannot re-trigger hover, and neighbours cannot fight each other. Tap/click and keyboard focus are unchanged. */
+var sec=document.getElementById('hangerShowcase');if(!sec)return;
+var rail=sec.querySelector('.grid');if(!rail)return;
+var data=[['Black','#14161a'],['Charcoal Grey','#343943'],['Navy Blue','#16264c'],['Maroon','#571622'],['Beige','#a98a5f']];
+var btns=Array.prototype.slice.call(rail.querySelectorAll('.hangerBtn'));
+if(btns.length!==data.length)return;
+var status=sec.querySelector('.railStatus2');
+var lastX=null,lastY=null;
+function choose(i){
+btns.forEach(function(b,j){b.classList.toggle('open',j===i);b.classList.toggle('top5-active',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});
+sec.style.setProperty('--bg',data[i][1]);
+sec.style.setProperty('background',data[i][1],'important');
+if(status)status.textContent='Wash and Wear Suit \u2014 '+data[i][0]+' Colour';
+}
+rail.addEventListener('pointermove',function(e){
+e.stopPropagation();
+if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+if(e.clientX===lastX&&e.clientY===lastY)return;
+lastX=e.clientX;lastY=e.clientY;
+var b=e.target.closest?e.target.closest('.hangerBtn'):null;if(!b)return;
+var i=btns.indexOf(b);if(i<0||b.getAttribute('aria-pressed')==='true')return;
+var r=b.getBoundingClientRect();var edge=Math.min(28,r.width/3);
+if(e.clientX-r.left<edge||r.right-e.clientX<edge)return;
+choose(i);
+},true);
+})();</script>
