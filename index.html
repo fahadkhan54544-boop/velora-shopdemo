@@ -193,7 +193,7 @@ nav.querySelector('#vs-nav-bag').onclick=function(){var b=document.getElementByI
 addHearts();renderFavs();paintHearts();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
-setTimeout(build,700);setTimeout(build,1800);
+setTimeout(build,700);setTimeout(build,1800);setInterval(function(){ensureItalian();addHearts();},1200);
 })();</script></body></html>
 <style id="side-menu-layout">
 header{display:grid;grid-template-columns:58px 1fr auto;column-gap:10px;row-gap:2px;padding:12px 18px;text-align:center}
