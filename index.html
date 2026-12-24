@@ -908,3 +908,96 @@ var detail=document.getElementById('vs-detail');if(detail&&window.MutationObserv
 <script>(function(){function go(){var back=[].slice.call(document.querySelectorAll('button')).filter(function(b){return /back to sections/i.test(b.textContent)&&b.offsetParent!==null;})[0];if(back)back.click();setTimeout(function(){var s=document.getElementById('textured-suiting');if(s){s.classList.add('open');s.style.display='block';s.scrollIntoView({behavior:'smooth'});}var m=document.getElementById('menu');if(m)m.classList.remove('open');},350);}function run(){var item=document.querySelector('[data-textured-menu]');if(item&&!item.dataset.go){item.dataset.go='1';item.setAttribute('role','button');item.addEventListener('click',go,true);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);setTimeout(run,1800);})();</script>
 <script>(function(){function run(){var item=document.querySelector('[data-textured-menu]');if(item&&!item.dataset.go2){item.dataset.go2='1';item.addEventListener('click',function(){setTimeout(function(){var m=document.getElementById('menu');if(m){var cls=m.className;m.className='';m.style.display='none';setTimeout(function(){m.className=cls.replace(/\b(open|show|active)\b/g,'');m.style.display='';},900);}document.querySelectorAll('[class*="overlay"],[class*="backdrop"],[class*="scrim"]').forEach(function(o){if(!o.closest('#vs-detail'))o.style.display='none';});document.body.classList.remove('menu-open','nav-open');},450);},true);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,700);setTimeout(run,2000);})();</script>
 <script>(function(){function clear(){setTimeout(function(){var m=document.getElementById('menu'),s=document.getElementById('scrim');if(s&&(!m||!m.classList.contains('open')))s.classList.remove('show');},80);}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#menu'))clear();},true);})();</script>
+<!-- VS patch: back everywhere + tracking + bigger logo + transparent uniform buttons -->
+<style id="vs-back-track-logo-buttons">
+#vs-topbar{height:88px!important;padding:0 16px!important}
+.tb-logo{width:190px!important;height:86px!important;flex:0 0 auto!important;border:0!important;padding:0!important}
+.tb-logo img{height:260px!important;width:auto!important;max-width:none!important;max-height:none!important}
+#vs-section-view{padding-top:106px!important}
+button,a[class*="btn"],input[type="submit"]{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:inherit;border:1px solid currentColor;border-radius:3px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+button:hover,a[class*="btn"]:hover{background:rgba(140,140,140,.14)!important}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed="true"],button.active,button.selected,button.sel{border-width:2px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#vs-topbar button,.vs-panel-close,.vs-close,[aria-label="Close"],[aria-label*="favourite" i],[aria-label*="favorite" i]{border:0!important;text-transform:none;letter-spacing:normal}
+.vs-back-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;font-size:13px;white-space:nowrap;flex:0 0 auto}
+.vs-panel-head{gap:10px!important}
+.vs-panel-head>*:nth-child(2){flex:1;text-align:center}
+.vs-track-form{display:grid;gap:12px;max-width:520px;margin:6px auto 0;text-align:left}
+.vs-track-form label{font-weight:600;font-size:14px;display:grid;gap:6px}
+.vs-track-form input{padding:13px 14px;border:1px solid #bbb;border-radius:4px;font-size:16px;width:100%;box-sizing:border-box;background:transparent;color:inherit}
+.vs-track-submit{padding:13px;font-size:14px}
+.vs-track-msg{margin:18px auto 0;max-width:520px;padding:14px 16px;border:1px solid currentColor;border-radius:4px;text-align:center;font-size:15px}
+.vs-track-msg.err{color:#8a1f1f}
+.vs-track-steps{display:flex;list-style:none;margin:26px auto 8px;padding:0;max-width:560px}
+.vs-track-steps li{flex:1;text-align:center;position:relative;color:#aaa;font-size:12px;font-weight:600;padding-top:34px}
+.vs-track-steps li:before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;border:1px solid #bbb;background:transparent;color:#999;display:flex;align-items:center;justify-content:center;font-size:13px;z-index:1}
+.vs-track-steps li:after{content:"";position:absolute;top:13px;left:calc(-50% + 15px);right:calc(50% + 15px);height:1px;background:#ccc}
+.vs-track-steps li:first-child:after{display:none}
+.vs-track-steps li.done{color:#111}
+.vs-track-steps li.done:before{border-color:#111;color:#111;font-weight:800}
+.vs-track-steps li.done:after{background:#111}
+@media(max-width:600px){#vs-topbar{height:80px!important;padding:0 10px!important}.tb-logo{width:138px!important;height:78px!important}.tb-logo img{height:225px!important}#vs-section-view{padding-top:98px!important}.vs-back-btn{padding:8px 13px;font-size:12px}.vs-track-steps li{font-size:11px}}
+</style>
+<script>
+(function(){
+/* Real orders registry: add confirmed orders here later, e.g. VS_ORDERS['VS-1001']={status:2,phone:'03xxxxxxxxx'}; status 0=Order placed 1=Packed 2=Shipped 3=Delivered. Empty until real orders exist. */
+window.VS_ORDERS=window.VS_ORDERS||{};
+var STEPS=['Order placed','Packed','Shipped','Delivered'];
+function stepsHTML(active){return '<ol class="vs-track-steps">'+STEPS.map(function(s,i){return '<li data-n="'+(i+1)+'" class="'+(i<=active?'done':'')+'">'+s+'</li>';}).join('')+'</ol>';}
+var seq=0;
+function buildTracking(box){
+if(!box||box.getAttribute('data-vs-track'))return;box.setAttribute('data-vs-track','1');
+var id='vs-track-'+(++seq);
+box.innerHTML='<form class="vs-track-form" novalidate><label>Order Number<input id="'+id+'-order" type="text" autocomplete="off" placeholder="e.g. VS-1001" required></label><label>Phone Number (optional)<input id="'+id+'-phone" type="tel" autocomplete="tel" placeholder="03xx-xxxxxxx"></label><button class="vs-track-submit" type="submit">Track Order</button></form><div id="'+id+'-result" aria-live="polite">'+stepsHTML(-1)+'</div>';
+box.querySelector('form').addEventListener('submit',function(e){e.preventDefault();
+var num=document.getElementById(id+'-order').value.trim().toUpperCase().replace(/^#/,'').replace(/\s+/g,'');
+var phone=document.getElementById(id+'-phone').value.replace(/[^0-9]/g,'');
+var out=document.getElementById(id+'-result');
+if(!num){out.innerHTML='<div class="vs-track-msg err">Please enter your order number.</div>'+stepsHTML(-1);return;}
+var order=window.VS_ORDERS[num];
+if(order&&order.phone&&phone&&String(order.phone).replace(/[^0-9]/g,'')!==phone)order=null;
+if(!order){out.innerHTML='<div class="vs-track-msg err">Order not found. Please check your order number.</div>'+stepsHTML(-1);return;}
+var st=Math.max(0,Math.min(3,order.status|0));
+out.innerHTML='<div class="vs-track-msg">Order <strong>'+num+'</strong> \u2014 '+STEPS[st]+'</div>'+stepsHTML(st);});
+}
+window.__vsBuildTracking=buildTracking;
+})();
+</script>
+<script>
+(function(){
+function closeView(panel){
+var scrim=document.getElementById('vs-scrim');if(scrim)scrim.classList.remove('open');
+document.body.style.overflow='';
+if(!panel)return;
+if(panel.id==='vs-policy-panel'){panel.remove();return;}
+panel.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+}
+function addBack(head,panel){
+if(!head||head.querySelector('.vs-back-btn'))return;
+var b=document.createElement('button');b.type='button';b.className='vs-back-btn';b.textContent='\u2190 Back';
+b.setAttribute('aria-label','Back to previous page');
+b.addEventListener('click',function(){closeView(panel||head.closest('.vs-panel'));});
+head.insertBefore(b,head.firstChild);
+}
+function sizeHeader(){var h=document.querySelector('header');if(h)h.style.height=(window.innerWidth<=600?80:88)+'px';}
+function init(){
+document.querySelectorAll('.vs-panel').forEach(function(p){addBack(p.querySelector('.vs-panel-head'),p);});
+var sv=document.getElementById('vs-section-view');
+if(sv&&!sv.querySelector('.vs-back-btn')){
+var bar=sv.querySelector('.vs-backbar');
+if(bar){var old=bar.querySelector('button');if(old){old.classList.add('vs-back-btn');old.textContent='\u2190 Back';}}
+else{var d=document.createElement('div');d.className='vs-backbar';var bb=document.createElement('button');bb.type='button';bb.className='vs-back-btn';bb.textContent='\u2190 Back';bb.addEventListener('click',function(){if(window.vsCloseSection)window.vsCloseSection();else sv.classList.remove('open');window.scrollTo(0,0);});d.appendChild(bb);sv.insertBefore(d,sv.firstChild);}}
+var tp=document.getElementById('vs-track-panel');
+if(tp&&window.__vsBuildTracking)window.__vsBuildTracking(tp.querySelector('.vs-panel-body')||tp);
+if(window.vsPolicy&&!window.vsPolicy.__vsWrapped){
+var orig=window.vsPolicy;
+window.vsPolicy=function(key){var r=orig.apply(this,arguments);var p=document.getElementById('vs-policy-panel');
+if(p){addBack(p.querySelector('.vs-panel-head'),p);if(key==='track'&&window.__vsBuildTracking)window.__vsBuildTracking(p.querySelector('.vs-policy-body')||p.querySelector('.vs-panel-body'));}
+return r;};
+window.vsPolicy.__vsWrapped=true;}
+sizeHeader();
+}
+window.addEventListener('resize',sizeHeader);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
