@@ -698,3 +698,117 @@ window.addEventListener('hashchange',function(){setTimeout(render,50);setTimeout
 <script id="vs-imported-visible">
 (function(){function show(){if(location.hash==='#imported-wash-and-wear'){document.body.style.opacity='1';var m=document.querySelector('main');if(m){m.style.opacity='1';m.style.visibility='visible';}}}show();setInterval(show,500);window.addEventListener('hashchange',function(){setTimeout(show,50);setTimeout(show,400);});})();
 </script>
+
+<script id="vs-pro-header-detail">
+(function(){
+var css=document.createElement('style');css.id='vs-pro-style';css.textContent=[
+'header{position:sticky!important;top:0!important;z-index:9990!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:7px 16px!important;min-height:66px!important;background:#fff!important;background-color:#fff!important;opacity:1!important;border-bottom:1px solid #e2e2e2!important;box-shadow:0 2px 10px rgba(0,0,0,.08)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;margin:0!important}',
+'.vs-h-left,.vs-h-centre,.vs-h-right{display:flex!important;align-items:center!important;min-width:0!important}',
+'.vs-h-left{justify-self:start!important;justify-content:flex-start!important}',
+'.vs-h-centre{justify-self:center!important;justify-content:center!important}',
+'.vs-h-right{justify-self:end!important;justify-content:flex-end!important;gap:6px!important}',
+'header .vs-h-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:52px!important;min-height:50px!important;padding:5px 8px!important;margin:0!important;background:transparent!important;border:0!important;color:#111!important;font:600 11px/1.1 Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;cursor:pointer!important;position:static!important;transform:none!important}',
+'header .vs-h-btn svg{width:22px!important;height:22px!important}',
+'header .vs-h-label{display:block!important;font:600 11px/1.1 Arial,sans-serif!important;letter-spacing:.14em!important;color:#111!important}',
+'header .vs-h-logo{display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;cursor:pointer!important}',
+'header .vs-h-logo img,header img.vs-h-logo-img{height:54px!important;width:auto!important;max-width:150px!important;object-fit:contain!important;display:block!important;filter:contrast(1.25) brightness(.72)!important}',
+'.vs-h-hide{display:none!important}',
+'main article{cursor:pointer}',
+'#vs-detail{position:fixed;left:0;right:0;top:66px;bottom:0;z-index:9995;background:#fff;color:#161616;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Arial,sans-serif}',
+'#vs-detail[hidden]{display:none!important}',
+'.vs-d-wrap{max-width:1100px;margin:0 auto;padding:14px 18px 110px;box-sizing:border-box}',
+'.vs-d-back{background:none;border:0;font:600 14px Arial,sans-serif;color:#111;cursor:pointer;padding:10px 4px;margin-bottom:8px}',
+'.vs-d-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}',
+'.vs-d-main{overflow:hidden;background:#eee;aspect-ratio:4/5;touch-action:pan-y}',
+'.vs-d-main img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}',
+'.vs-d-main.zoom img{transform:scale(2.3)}',
+'.vs-d-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px;scrollbar-width:thin}',
+'.vs-d-thumb{flex:0 0 72px;width:72px;height:90px;padding:0;border:2px solid #ddd;background:#eee;cursor:pointer;overflow:hidden}',
+'.vs-d-thumb.active{border-color:#111}',
+'.vs-d-thumb img{width:100%;height:100%;object-fit:cover;display:block}',
+'.vs-d-thumb.zoom img{transform:scale(2.3)}',
+'.vs-d-name{font-family:Georgia,serif;font-size:32px;font-weight:500;line-height:1.25;margin:6px 0 12px}',
+'.vs-d-desc{color:#555;font-size:15px;line-height:1.6;margin:0 0 22px}',
+'.vs-d-colour-label{font:700 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}',
+'.vs-d-colours{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}',
+'.vs-d-colour{width:58px;padding:0 0 5px;border:2px solid #ddd;background:#fff;cursor:pointer;font:10px/1.2 Arial,sans-serif;color:#333}',
+'.vs-d-colour.active{border-color:#111}',
+'.vs-d-colour img{width:100%;height:58px;object-fit:cover;display:block;margin-bottom:4px}',
+'.vs-d-actions{display:flex;gap:12px;align-items:center}',
+'.vs-d-cart{flex:1;background:#111;color:#fff;border:0;padding:16px;font:700 14px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}',
+'.vs-d-heart{width:52px;height:52px;background:#fff;border:1px solid #bbb;font-size:24px;color:#333;cursor:pointer}',
+'@media(max-width:640px){header{padding:5px 8px!important;min-height:60px!important}header .vs-h-btn{min-width:46px!important;min-height:48px!important;padding:4px 5px!important;font-size:10px!important}header .vs-h-label{font-size:10px!important}header .vs-h-right{gap:0!important}header .vs-h-logo img,header img.vs-h-logo-img{height:48px!important;max-width:118px!important}#vs-detail{top:60px}.vs-d-wrap{padding:8px 14px 110px}.vs-d-grid{grid-template-columns:1fr;gap:16px}.vs-d-name{font-size:26px}}'
+].join('\n');document.head.appendChild(css);
+
+function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+function fixHeader(){
+ var h=document.querySelector('header');if(!h)return;
+ var left=h.querySelector(':scope > .vs-h-left'),centre=h.querySelector(':scope > .vs-h-centre'),right=h.querySelector(':scope > .vs-h-right');
+ var btns=[].slice.call(h.querySelectorAll('button,a'));
+ var menu=h.querySelector('#burger')||btns.filter(function(b){return /open menu/i.test(b.getAttribute('aria-label')||'')||txt(b)==='MENU'||txt(b)==='\u2630 MENU';})[0];
+ var search=btns.filter(function(b){return /SEARCH/i.test(txt(b))||/search/i.test(b.getAttribute('aria-label')||'');})[0];
+ var bag=btns.filter(function(b){return /BAG|CART/i.test(txt(b))||/bag|cart/i.test(b.getAttribute('aria-label')||'');})[0];
+ var logoImg=h.querySelector('img');
+ if(!menu||!logoImg||!search||!bag)return;
+ if(!left){left=document.createElement('div');left.className='vs-h-left';centre=document.createElement('div');centre.className='vs-h-centre';right=document.createElement('div');right.className='vs-h-right';h.appendChild(left);h.appendChild(centre);h.appendChild(right);}
+ [menu,search,bag].forEach(function(b){b.classList.add('vs-h-btn');b.classList.remove('vs-h-hide');});
+ if(!/MENU/i.test(txt(menu))){var s=document.createElement('span');s.className='vs-h-label';s.textContent='MENU';menu.appendChild(s);}
+ if(!/SEARCH/i.test(txt(search))){var s2=document.createElement('span');s2.className='vs-h-label';s2.textContent='SEARCH';search.appendChild(s2);}
+ if(!/BAG/i.test(txt(bag))){var s3=document.createElement('span');s3.className='vs-h-label';s3.textContent='BAG';bag.appendChild(s3);}
+ var logo=logoImg.closest('button,a')||logoImg.parentElement;
+ if(logo===h)logo=logoImg;
+ logo.classList.add('vs-h-logo');logo.classList.remove('vs-h-hide');logoImg.classList.add('vs-h-logo-img');
+ if(menu.parentElement!==left)left.appendChild(menu);
+ if(logo.parentElement!==centre)centre.appendChild(logo);
+ if(search.parentElement!==right)right.appendChild(search);
+ if(bag.parentElement!==right)right.appendChild(bag);
+ [].slice.call(h.children).forEach(function(c){if(c!==left&&c!==centre&&c!==right)c.classList.add('vs-h-hide');});
+ if(h.children[0]!==left)h.insertBefore(left,h.firstChild);
+ if(h.children[1]!==centre)h.insertBefore(centre,left.nextSibling);
+ if(h.children[2]!==right)h.insertBefore(right,centre.nextSibling);
+}
+fixHeader();[100,400,1000,2000,4000].forEach(function(t){setTimeout(fixHeader,t);});
+setInterval(fixHeader,900);
+window.addEventListener('hashchange',function(){setTimeout(fixHeader,80);});
+
+var detail=document.createElement('div');detail.id='vs-detail';detail.hidden=true;detail.setAttribute('role','dialog');detail.setAttribute('aria-label','Product details');
+detail.innerHTML='<div class="vs-d-wrap"><button type="button" class="vs-d-back">\u2190 Back</button><div class="vs-d-grid"><div><div class="vs-d-main"><img alt=""></div><div class="vs-d-thumbs"></div></div><div><h2 class="vs-d-name"></h2><p class="vs-d-desc"></p><p class="vs-d-colour-label"></p><div class="vs-d-colours"></div><div class="vs-d-actions"><button type="button" class="vs-d-cart">Add to Cart</button><button type="button" class="vs-d-heart" aria-label="Save to favourites">\u2661</button></div></div></div></div>';
+document.body.appendChild(detail);
+var dMain=detail.querySelector('.vs-d-main'),dImg=dMain.querySelector('img'),dThumbs=detail.querySelector('.vs-d-thumbs'),dName=detail.querySelector('.vs-d-name'),dDesc=detail.querySelector('.vs-d-desc'),dColLabel=detail.querySelector('.vs-d-colour-label'),dColours=detail.querySelector('.vs-d-colours'),dHeart=detail.querySelector('.vs-d-heart');
+var current=null,group=[],views=[],viewIdx=0;
+function colourOf(name){var p=name.split(/\s*[\u2014\u2013-]\s*/);var c=p.length>1?p[p.length-1]:name;return c.replace(/\s*Colour\s*$/i,'').trim()||name;}
+function prefixOf(name){return name.split(/\s*[\u2014\u2013-]\s*/)[0].replace(/\s+\d+\s*$/,'').trim().toLowerCase();}
+function cardData(card){var img=card.querySelector('img'),h=card.querySelector('h3,h2');if(!img||!h)return null;var p=card.querySelector('p');return{card:card,img:img.currentSrc||img.src,name:txt(h),desc:p?txt(p):'',cart:[].slice.call(card.querySelectorAll('button')).filter(function(b){return /add to cart/i.test(txt(b));})[0],heart:[].slice.call(card.querySelectorAll('button')).filter(function(b){return /favourite|favorite/i.test(b.getAttribute('aria-label')||'')||/[\u2661\u2665]/.test(txt(b));})[0]};}
+function setView(i){if(!views.length)return;viewIdx=(i+views.length)%views.length;var v=views[viewIdx];dImg.src=v.img;dImg.alt=current.name+(v.zoom?' close-up':'');dMain.classList.toggle('zoom',!!v.zoom);[].slice.call(dThumbs.children).forEach(function(t,j){t.classList.toggle('active',j===viewIdx);});}
+function render(){
+ dName.textContent=current.name;dDesc.textContent=current.desc||'Premium Virsa-e-Saleem fabric, selected for comfort, drape and a refined finish.';
+ dColLabel.textContent='Colour: '+colourOf(current.name);
+ views=[{img:current.img,zoom:false,label:'Main picture'},{img:current.img,zoom:true,label:'Fabric close-up'}].concat(group.filter(function(g){return g!==current;}).map(function(g){return{img:g.img,zoom:false,label:colourOf(g.name),item:g};}));
+ dThumbs.innerHTML='';views.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.className='vs-d-thumb'+(v.zoom?' zoom':'');b.setAttribute('aria-label','View '+v.label);b.innerHTML='<img alt="">';b.querySelector('img').src=v.img;b.addEventListener('click',function(){if(v.item&&v.item!==current){current=v.item;render();}else setView(i);});dThumbs.appendChild(b);});
+ dColours.innerHTML='';group.forEach(function(g){var b=document.createElement('button');b.type='button';b.className='vs-d-colour'+(g===current?' active':'');b.setAttribute('aria-label','Colour '+colourOf(g.name));b.innerHTML='<img alt=""><span></span>';b.querySelector('img').src=g.img;b.querySelector('span').textContent=colourOf(g.name);b.addEventListener('click',function(){current=g;render();});dColours.appendChild(b);});
+ dHeart.textContent=current.heart&&/[\u2665]/.test(txt(current.heart))?'\u2665':'\u2661';dHeart.style.color=dHeart.textContent==='\u2665'?'#c00':'#333';
+ setView(0);detail.scrollTop=0;
+}
+function openDetail(item,items){var pref=prefixOf(item.name);group=items.filter(function(g){return prefixOf(g.name)===pref;});if(group.length<2)group=items;current=item;render();detail.hidden=false;document.body.style.overflow='hidden';}
+function closeDetail(){detail.hidden=true;document.body.style.overflow='';}
+detail.querySelector('.vs-d-back').addEventListener('click',closeDetail);
+detail.querySelector('.vs-d-cart').addEventListener('click',function(){if(current&&current.cart)current.cart.click();});
+dHeart.addEventListener('click',function(){if(current&&current.heart){current.heart.click();setTimeout(render,60);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!detail.hidden)closeDetail();});
+var touchX=null;dMain.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;},{passive:true});
+dMain.addEventListener('touchend',function(e){if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>40)setView(viewIdx+(dx<0?1:-1));touchX=null;},{passive:true});
+
+document.addEventListener('click',function(e){
+ if(!detail.hidden)return;
+ var t=e.target;if(t.closest('header,footer,nav,#vs-detail,#vs-cart,#vs-fav,#vs-search,#menu'))return;
+ if(t.closest('button,a,input,select,textarea,label'))return;
+ var card=t.closest('article');
+ if(card&&card.closest('main')){var main=card.closest('main');var items=[].slice.call(main.querySelectorAll('article')).map(cardData).filter(Boolean);var seen={},uniq=[];items.forEach(function(it){var k=it.name+'|'+it.img;if(!seen[k]){seen[k]=1;uniq.push(it);}});var mine=uniq.filter(function(it){return it.card===card;})[0]||cardData(card);if(mine){e.preventDefault();e.stopPropagation();openDetail(mine,uniq);}return;}
+ if(location.hash==='#our-collection'&&t.tagName==='IMG'&&t.closest('main')){
+  var imgs=[].slice.call(document.querySelectorAll('main img')).filter(function(im){return im.offsetParent!==null;});
+  var list=imgs.map(function(im,i){var wrap=im.parentElement;var btn=wrap?wrap.querySelector('.vs-add'):null;if(!btn&&wrap&&wrap.nextElementSibling)btn=wrap.nextElementSibling.querySelector?wrap.nextElementSibling.querySelector('.vs-add'):null;var heart=wrap?wrap.querySelector('.vs-heart'):null;return{card:wrap,img:im.currentSrc||im.src,name:'Virsa-e-Saleem Collection Article '+(i+1),desc:'From Our Collection \u2014 premium Virsa-e-Saleem fabric.',cart:btn,heart:heart,srcImg:im};});
+  var sel=list.filter(function(it){return it.srcImg===t;})[0];if(sel){e.preventDefault();e.stopPropagation();openDetail(sel,list);}
+ }
+},true);
+})();
+</script>
