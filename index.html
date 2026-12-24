@@ -30,15 +30,14 @@ section{padding:34px 0}section>h2{font-size:clamp(27px,4vw,40px);margin:0 0 6px}
 const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
 const P={
 suits:[['Silver Grey Unstitched Suit','1534639077088-d702bcf685e7','Premium-look men’s unstitched cloth in silver grey.','Rs. 4,999'],['Charcoal Unstitched Suit Cloth','1771098403201-8d0d32e2a062','Deep charcoal men’s suit fabric, smooth finish.','Rs. 5,499'],['Classic Grey Suit Fabric','1705250466297-90035b3a2b26','Classic grey unstitched cloth for a sharp men’s suit.','Rs. 4,499']],
-waistcoats:[['Heritage Waistcoat','1632226390535-2f02c1a93541','Traditional men’s waistcoat with a luxury silver-grey look.','Rs. 3,999'],['Royal Waistcoat','1774267230662-575d1f4ec1bd','Statement men’s waistcoat for festive wear.','Rs. 4,299'],['Classic Waistcoat','1767775498862-d4740ce574ce','Timeless men’s waistcoat, sample demo style.','Rs. 3,499']],
-coats:[['Grey Winter Coat','1619603364904-c0498317e145','Men\'s long grey coat for a polished winter look.','Rs. 8,999'],['Charcoal Overcoat','1737508945707-ebdccee97cc5','Men\'s charcoal overcoat, sample demo style.','Rs. 9,499'],['Silver Grey Coat','1619603364937-8d7af41ef206','Men\'s silver-grey coat with a tailored silhouette.','Rs. 8,499']],
+waistcoats:[],coats:[],
 shawls:[['Grey Wool Shawl','1787436025288-874f0696fcca','Warm men\'s shawl in soft grey tones.','Rs. 2,999'],['Classic Men\'s Shawl','1639431428678-a3ba45e03b14','Classic men\'s shawl, sample demo style.','Rs. 2,499'],['Winter Shawl','1520012410130-4d5ad71c9b66','Cosy men\'s winter shawl for cold evenings.','Rs. 2,799']]};
 const card=p=>`<article class="card"><div class="ph"><img loading="lazy" src="${U(p[1])}" alt="Demo picture: ${p[0]}"></div><div class="body"><h3>${p[0]}</h3><p>${p[2]}</p><div class="price">${p[3]} <span class="note">sample price</span></div><a class="btn" href="#chat" onclick="openChat('I want to order: ${p[0]}');return false">Order on WhatsApp</a></div></article>`;
 const fill=(k,items)=>document.querySelector(`[data-grid="${k}"]`).innerHTML=items.map(card).join('');
 fill('suits',P.suits);fill('waistcoats',P.waistcoats);fill('coats',P.coats);fill('shawls',P.shawls);
-fill('most',[P.suits[0],P.waistcoats[0],P.coats[0],P.shawls[0]]);
-fill('new',[P.suits[1],P.waistcoats[1],P.coats[1],P.shawls[1]]);
-const cats=[['Shawls','shawls',P.shawls[1][1],'Men\'s shawls'],['Suits / Unstitched Cloth','suits',P.suits[0][1],'Men\'s unstitched suits'],['Waistcoats','waistcoats',P.waistcoats[0][1],'Men\'s waistcoats'],['Coats','coats',P.coats[0][1],'Men\'s coats'],['Most Selling Products','most-selling',P.suits[2][1],'Sample best-sellers'],['New Arrivals','new-arrivals',P.coats[2][1],'Fresh sample arrivals']];
+fill('most',[P.suits[0],P.shawls[0]]);
+fill('new',[P.suits[1],P.shawls[1]]);
+const cats=[['Shawls','shawls',P.shawls[1][1],'Men\'s shawls'],['Suits / Unstitched Cloth','suits',P.suits[0][1],'Men\'s unstitched suits'],['Most Selling Products','most-selling',P.suits[2][1],'Sample best-sellers'],['New Arrivals','new-arrivals',P.shawls[0][1],'Fresh sample arrivals']];
 document.getElementById('menuCards').innerHTML=cats.map(c=>`<a class="menu-card" href="#${c[1]}"><img src="${U(c[2])}" alt="Demo picture: ${c[0]}"><span><b>${c[0]}</b><br><small>${c[3]} · Sample</small></span></a>`).join('');
 const menu=document.getElementById('menu'),burger=document.getElementById('burger');
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
