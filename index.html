@@ -638,3 +638,60 @@ var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestA
 window.addEventListener('hashchange',hideCoats);
 })();
 </script>
+<script id="vs-hide-coats-fix">
+(function(){function hide(){
+ document.querySelectorAll('button,a').forEach(function(el){var aria=(el.getAttribute('aria-label')||'').trim();var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(aria==='Open Coats'||aria==='Coats'||/^Coats\s*>?$/.test(t))el.remove();});
+ var sec=document.getElementById('coats');if(sec)sec.remove();
+ if(location.hash==='#coats'){history.replaceState(null,'',location.pathname+location.search);var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent.indexOf('Back to sections')>-1;})[0];if(b)b.click();}
+}hide();setTimeout(hide,300);setTimeout(hide,1200);setTimeout(hide,2500);
+var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){hide();busy=false;});}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('hashchange',hide);})();
+</script>
+<script id="vs-imported-wash-and-wear">
+(function(){
+var items=[
+['01-sage-grey.jpg','Imported Wash and Wear Suit \u2014 Sage Grey Colour'],
+['02-white.jpg','Imported Wash and Wear Suit \u2014 White Colour'],
+['03-off-white.jpg','Imported Wash and Wear Suit \u2014 Off White Colour'],
+['04-cream.jpg','Imported Wash and Wear Suit \u2014 Cream Colour'],
+['05-mint.jpg','Imported Wash and Wear Suit \u2014 Mint Colour'],
+['06-light-grey.jpg','Imported Wash and Wear Suit \u2014 Light Grey Colour'],
+['07-pearl-white.jpg','Imported Wash and Wear Suit \u2014 Pearl White Colour'],
+['08-sky-blue.jpg','Imported Wash and Wear Suit \u2014 Sky Blue Colour']];
+function openSection(){location.hash='imported-wash-and-wear';setTimeout(render,50);setTimeout(render,400);}
+function render(){
+ if(location.hash!=='#imported-wash-and-wear')return;
+ if(document.getElementById('vsImportedSection'))return;
+ var main=document.querySelector('main');if(!main)return;
+ var cards=items.map(function(it){return '<article style="background:#fff;color:#161616;border:1px solid #e2e2e2;padding:12px;text-align:left">'
+ +'<img src="imported-wash-and-wear/'+it[0]+'" alt="'+it[1]+'" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#eee">'
+ +'<h3 style="font-size:16px;line-height:1.35;margin:14px 0 8px;font-weight:600">'+it[1]+'</h3>'
+ +'<p style="font-size:14px;color:#555;margin:0 0 14px">Imported Wash and Wear \u2014 soft fabric.</p>'
+ +'<div style="display:flex;gap:10px;align-items:center"><button type="button" class="vsImportedCart" data-name="'+it[1]+'" style="flex:1;background:#111;color:#fff;border:0;padding:12px 10px;font-size:13px;letter-spacing:.08em;cursor:pointer">Add to Cart</button>'
+ +'<button type="button" class="vsImportedHeart" aria-label="Save '+it[1]+' to favourites" style="background:#fff;border:1px solid #bbb;width:44px;height:42px;font-size:20px;cursor:pointer;color:#333">\u2661</button></div></article>';}).join('');
+ main.innerHTML='<section id="vsImportedSection" style="padding:28px 0 50px"><button type="button" id="vsImportedBack" style="background:none;border:0;color:inherit;font-size:15px;cursor:pointer;padding:8px 0">\u2190 Back to sections</button>'
+ +'<h2 style="font-family:Georgia,serif;font-size:36px;font-weight:500;margin:14px 0 8px">Imported Wash and Wear</h2>'
+ +'<p style="color:#666;margin:0 0 26px">8 COLOURS</p>'
+ +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px">'+cards+'</div></section>';
+ window.scrollTo(0,0);
+ document.getElementById('vsImportedBack').addEventListener('click',function(){location.href=location.pathname+location.search;});
+ main.querySelectorAll('.vsImportedCart').forEach(function(btn){btn.addEventListener('click',function(){try{var cart=JSON.parse(localStorage.getItem('vsCart')||'[]');cart.push(btn.getAttribute('data-name'));localStorage.setItem('vsCart',JSON.stringify(cart));}catch(e){}btn.textContent='Added \u2713';setTimeout(function(){btn.textContent='Add to Cart';},1800);});});
+ main.querySelectorAll('.vsImportedHeart').forEach(function(btn){btn.addEventListener('click',function(){var on=btn.textContent==='\u2665';btn.textContent=on?'\u2661':'\u2665';btn.style.color=on?'#333':'#b00020';});});
+}
+function addBannerAndMenu(){
+ if(location.hash==='#imported-wash-and-wear'){render();return;}
+ if(!document.getElementById('vsImportedBanner')){
+  var anchors=[].slice.call(document.querySelectorAll('button')).filter(function(b){return (b.getAttribute('aria-label')||'')==='Open Shawls';});
+  if(anchors.length){var banner=document.createElement('button');banner.id='vsImportedBanner';banner.type='button';banner.setAttribute('aria-label','Open Imported Wash and Wear');
+  banner.style.cssText='display:block;width:100%;min-height:210px;border:0;cursor:pointer;margin:14px 0;padding:34px 24px;text-align:left;color:#fff;background:linear-gradient(rgba(15,15,15,.45),rgba(15,15,15,.55)),url(imported-wash-and-wear/01-sage-grey.jpg) center/cover';
+  banner.innerHTML='<span style="display:block;font-family:Georgia,serif;font-size:34px;line-height:1.15">Imported Wash and Wear</span><span style="display:block;margin-top:10px;font-size:13px;letter-spacing:.24em">8 COLOURS</span><span style="display:inline-block;margin-top:18px;background:#fff;color:#111;padding:11px 18px;font-size:12px;letter-spacing:.18em">SHOP NOW</span>';
+  banner.addEventListener('click',openSection);anchors[0].parentNode.insertBefore(banner,anchors[0].nextSibling);}}
+ if(!document.getElementById('vsImportedMenu')){
+  var menuBtns=[].slice.call(document.querySelectorAll('button')).filter(function(b){return /^Shawls\s*>?$/.test((b.textContent||'').replace(/\s+/g,' ').trim());});
+  if(menuBtns.length){var m=document.createElement('button');m.id='vsImportedMenu';m.type='button';m.className=menuBtns[0].className;m.textContent='Imported Wash and Wear >';m.addEventListener('click',openSection);menuBtns[0].parentNode.insertBefore(m,menuBtns[0].nextSibling);}}
+}
+addBannerAndMenu();setTimeout(addBannerAndMenu,400);setTimeout(addBannerAndMenu,1400);
+var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){addBannerAndMenu();busy=false;});}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('hashchange',function(){setTimeout(render,50);setTimeout(addBannerAndMenu,100);});
+})();
+</script>
