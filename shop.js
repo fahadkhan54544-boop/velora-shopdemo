@@ -47,6 +47,7 @@ function smallest(list){return list.filter(function(el){return !Array.prototype.
 function clean(){
  document.title=cleanText(document.title);
  document.querySelectorAll('meta[name="description"],meta[property^="og:"]').forEach(function(m){var c=m.getAttribute('content');if(c)m.setAttribute('content',cleanText(c));});
+ 
  var cand=[];
  document.querySelectorAll('div,p,span,li,small,strong,em').forEach(function(el){
   if(el.closest('#vs-cart-root'))return;
@@ -95,3 +96,4 @@ var timer=null;
 new MutationObserver(function(){if(busy)return;clearTimeout(timer);timer=setTimeout(apply,60);}).observe(document.body,{childList:true,subtree:true,characterData:true});
 window.addEventListener('hashchange',function(){setTimeout(apply,80);});
 })();
+(function(){function fix(){var b=document.getElementById('vs-cart-btn');if(!b){b=document.createElement('button');b.id='vs-cart-btn';b.type='button';b.setAttribute('aria-label','Open cart');b.title='Cart';var c=[];try{c=JSON.parse(localStorage.getItem('virsa_cart_v1')||'[]');}catch(e){}var n=Array.isArray(c)?c.reduce(function(s,i){return s+(i.qty||1);},0):0;b.innerHTML='<span aria-hidden="true">&#128722;</span><span id="vs-cart-badge">'+n+'</span>';b.addEventListener('click',function(){var d=document.getElementById('vs-drawer'),o=document.getElementById('vs-overlay');if(d)d.classList.add('open');if(o)o.style.display='block';});document.body.appendChild(b);}b.style.cssText='position:fixed;top:12px;right:12px;z-index:9997;width:46px;height:46px;border-radius:999px;background:#232a30;border:2px solid #454f58;color:#fff;cursor:pointer;font-size:21px;line-height:1;padding:0;box-shadow:0 4px 16px rgba(0,0,0,.28)';var badge=document.getElementById('vs-cart-badge');if(badge)badge.style.cssText='position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#fff;color:#14181c;border:2px solid #232a30;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-sizing:border-box';}fix();setTimeout(fix,300);setTimeout(fix,1200);})();
