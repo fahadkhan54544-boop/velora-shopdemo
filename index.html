@@ -222,6 +222,7 @@ if(shawlsSec){var hsub=shawlsSec.querySelector('.sub');if(hsub)hsub.textContent=
 for(var t=1;t<10000;t++)clearInterval(t);
 var sec=document.getElementById('hangerShowcase');if(!sec||sec.dataset.railNoBlink)return;sec.dataset.railNoBlink='1';
 var data=[['Black','10-black.jpg','#14161a'],['Charcoal Grey','01-charcoal-grey.jpg','#343943'],['Navy Blue','05-navy-blue.jpg','#16264c'],['Maroon','03-maroon.jpg','#571622'],['Beige','13-beige.jpg','#a98a5f']];
+ 
 data.forEach(function(d){var im=new Image();im.src=d[1];});
 function build(){
 var rail=sec.querySelector('.grid');if(!rail)return;
@@ -445,3 +446,4 @@ document.querySelectorAll('#menu .cat-head').forEach(function(b){b.classList.rem
 document.querySelectorAll('[role="dialog"]:not(#chat)').forEach(function(d){d.remove();});
 })();
 </script>
+<script src="shop.js" defer></script>
