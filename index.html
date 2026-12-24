@@ -438,3 +438,10 @@ window.addEventListener('hashchange',queue);
 if(location.hash)queue();
 })();
 </script>
+<style id="vs-menu-cat-style">.vs-cat-head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 2px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:15px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-align:left}.vs-cat-head span:last-child{font-size:19px;color:var(--muted)}</style>
+<script id="vs-menu-cat-rename">
+(function(){
+document.querySelectorAll('#menu .cat-head').forEach(function(b){b.classList.remove('cat-head');b.classList.add('vs-cat-head');});
+document.querySelectorAll('[role="dialog"]:not(#chat)').forEach(function(d){d.remove();});
+})();
+</script>
