@@ -1175,3 +1175,51 @@ new MutationObserver(function(){fix();}).observe(document.documentElement,{child
 setTimeout(fix,600);setTimeout(fix,1800);setTimeout(fix,3500);
 })();
 </script>
+
+<!-- vs-textured-shawl-fix -->
+<style id="vs-textured-shawl-fix-css">
+#textured-banner{cursor:pointer!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#textured-banner .tb-btn{pointer-events:auto!important;position:relative!important;z-index:3!important;touch-action:manipulation}
+</style>
+<script id="vs-textured-shawl-fix">
+(function(){
+function set(el,p,v){if(el&&el.style)el.style.setProperty(p,v,'important');}
+function fix(){
+var tex=document.getElementById('textured-banner');
+if(tex&&!tex.dataset.vsTapFix){
+tex.dataset.vsTapFix='1';
+tex.setAttribute('role','button');
+tex.setAttribute('tabindex','0');
+tex.setAttribute('aria-label','Open Textured Suiting section');
+tex.addEventListener('click',function(e){
+if(e.target.closest&&e.target.closest('#textured-grid'))return;
+var btn=tex.querySelector('.tb-btn');
+if(btn&&e.target!==btn&&!btn.contains(e.target))btn.click();
+});
+tex.addEventListener('keydown',function(e){
+if(e.key==='Enter'||e.key===' '){e.preventDefault();var btn=tex.querySelector('.tb-btn');if(btn)btn.click();}
+});
+}
+document.querySelectorAll('.vs-section-card').forEach(function(card){
+var name=card.querySelector('.vs-card-name');
+var label=(card.getAttribute('aria-label')||'')+' '+(name?name.textContent:'');
+if(!/shawl/i.test(label))return;
+var img=card.querySelector('img');
+if(img&&img.getAttribute('src')){
+set(card,'background-image','linear-gradient(90deg,rgba(12,16,20,.80) 0%,rgba(12,16,20,.54) 38%,rgba(12,16,20,.20) 68%,rgba(12,16,20,.06) 100%),linear-gradient(180deg,rgba(12,16,20,.12) 0%,rgba(12,16,20,.38) 100%),url("'+img.getAttribute('src')+'")');
+set(card,'background-size','cover');
+set(card,'background-position','center 62%');
+set(card,'background-repeat','no-repeat');
+set(img,'opacity','0');
+}
+var body=card.querySelector('.vs-card-body');
+if(body)set(body,'background','linear-gradient(90deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 62%)');
+card.querySelectorAll('.vs-card-name,.vs-card-line,.vs-shop-now').forEach(function(t){set(t,'text-shadow','0 1px 14px rgba(0,0,0,.75)');});
+});
+}
+fix();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);
+new MutationObserver(function(){fix();}).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(fix,700);setTimeout(fix,1900);setTimeout(fix,3600);setTimeout(fix,6000);
+})();
+</script>
