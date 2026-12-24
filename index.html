@@ -426,3 +426,15 @@ return;
 },true);
 })();
 </script>
+<script id="section-view-scroll-top">
+(function(){
+function topNow(){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}}
+function queue(){setTimeout(topNow,30);setTimeout(topNow,180);}
+document.addEventListener('click',function(e){
+var el=e.target.closest?e.target.closest('.vs-section-card,#vs-back'):null;
+if(el)queue();
+});
+window.addEventListener('hashchange',queue);
+if(location.hash)queue();
+})();
+</script>
