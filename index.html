@@ -1001,3 +1001,20 @@ window.addEventListener('resize',sizeHeader);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<style id="vs-cta-transparent">
+#vs-topbar{height:94px!important}.tb-logo{height:92px!important}.tb-logo img{height:252px!important}
+.vs-cta,.vs-back-btn,.vs-track-submit{background:transparent!important;background-color:transparent!important;background-image:none!important;color:inherit!important;border:1px solid currentColor!important;border-radius:3px!important;box-shadow:none!important;padding:11px 24px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;text-decoration:none!important;display:inline-block}
+.vs-back-btn{padding:9px 16px!important;letter-spacing:.08em!important}
+@media(max-width:600px){#vs-topbar{height:86px!important}.tb-logo{height:84px!important}.tb-logo img{height:218px!important}}
+</style>
+<script>
+(function(){
+var CTA=/^(shop now|add to cart|add to bag|buy now|checkout|check out|yes|subscribe|sign up|track order|track your order|continue shopping|view bag|view cart|place order|send|join|explore|discover|view all|shop the collection)$/i;
+function mark(root){(root||document).querySelectorAll('button,a,span,div').forEach(function(el){if(el.children.length===0&&CTA.test(el.textContent.trim()))el.classList.add('vs-cta');});}
+function sizeHeader(){var h=document.querySelector('header');if(h)h.style.height=(window.innerWidth<=600?86:94)+'px';}
+function init(){mark(document);sizeHeader();
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.children&&n.children.length===0&&CTA.test(n.textContent.trim()))n.classList.add('vs-cta');mark(n);}});});}).observe(document.body,{childList:true,subtree:true});}
+window.addEventListener('resize',sizeHeader);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
