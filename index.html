@@ -288,3 +288,141 @@ choose(i);
 <script id="luxury-suits-menu-fix">document.addEventListener('click',e=>{const h=e.target.closest('.cat-head');if(!h||!h.textContent.trim().startsWith('Luxury Suits'))return;e.preventDefault();e.stopPropagation();const sec=document.getElementById('luxury-suits'),view=document.getElementById('sectionView');if(!sec||!view)return;const inner=view.querySelector('.sv-inner');inner.innerHTML='';const clone=sec.cloneNode(true);clone.id='luxury-suits-view';inner.appendChild(clone);const title=view.querySelector('.sv-title');if(title)title.textContent='Luxury Suits';view.classList.add('open');view.setAttribute('aria-hidden','false');view.scrollTop=0;const scrim=document.getElementById('scrim');if(scrim)scrim.classList.add('show');document.body.style.overflow='hidden';const menu=document.getElementById('menu');if(menu)menu.classList.remove('open');const burger=document.getElementById('burger');if(burger)burger.setAttribute('aria-expanded','false');},true);</script>
 
 <script id="luxury-suits-menu-fix2">document.addEventListener('click',function(e){var h=e.target.closest?e.target.closest('.cat-head'):null;if(!h||h.textContent.trim().indexOf('Luxury Suits')!==0)return;e.preventDefault();e.stopPropagation();var sec=document.getElementById('luxury-suits'),view=document.getElementById('sectionView');if(!sec||!view)return;var clone=sec.cloneNode(true);clone.removeAttribute('id');view.innerHTML='<div class="sv-inner"></div>';view.querySelector('.sv-inner').appendChild(clone);view.setAttribute('aria-label','Luxury Suits');view.classList.add('open');view.setAttribute('aria-hidden','false');view.scrollTop=0;var bar=document.querySelector('.sv-bar');if(bar)bar.classList.add('open');document.body.style.overflow='hidden';var menu=document.getElementById('menu');if(menu)menu.classList.remove('open');var scrim=document.getElementById('scrim');if(scrim)scrim.classList.remove('show');},true);</script>
+<!--section-cards--><style id="section-cards-style">
+.vs-hidden{display:none!important}
+#vs-section-cards{padding:10px 0 40px}
+#vs-section-cards>h2{font-size:clamp(27px,4vw,40px);margin:0 0 6px}
+#vs-section-cards .vs-sub{opacity:.75;margin:0 0 20px}
+.vs-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.vs-section-card{appearance:none;border:1px solid #cfd6dd;background:#f4f6f8;color:#1d242c;border-radius:22px;overflow:hidden;padding:0;text-align:left;cursor:pointer;font:inherit;box-shadow:0 14px 30px rgba(20,26,32,.14)}
+.vs-section-card:hover,.vs-section-card:focus-visible{outline:2px solid #7d8894;outline-offset:2px}
+.vs-section-card img{display:block;width:100%;height:230px;object-fit:cover;background:#dfe4e9}
+.vs-section-card .vs-card-body{display:block;padding:16px 18px 18px}
+.vs-section-card .vs-card-name{display:block;font-size:22px;line-height:1.2;margin:0 0 6px}
+.vs-section-card .vs-card-line{display:block;font-size:15px;opacity:.72}
+#vs-backbar{padding:18px 0 0}
+#vs-back{appearance:none;border:1px solid #aeb8c2;background:#f4f6f8;color:#1d242c;border-radius:999px;padding:11px 20px;font:inherit;font-size:16px;cursor:pointer}
+@media(max-width:640px){.vs-card-grid{grid-template-columns:1fr 1fr;gap:12px}.vs-section-card img{height:150px}.vs-section-card .vs-card-body{padding:12px}.vs-section-card .vs-card-name{font-size:17px}.vs-section-card .vs-card-line{font-size:13px}}
+</style>
+<script id="section-cards-view">
+(function(){
+var main=document.querySelector('main');if(!main)return;
+function norm(s){return (s||'').replace(/\s+/g,' ').trim().toLowerCase();}
+function findByHeading(titles){
+var heads=main.querySelectorAll('h2');
+for(var i=0;i<heads.length;i++){
+if(titles.indexOf(norm(heads[i].textContent))>-1){
+var sec=heads[i].closest('section');
+if(sec&&main.contains(sec))return sec;
+var el=heads[i];
+while(el.parentElement&&el.parentElement!==main)el=el.parentElement;
+return el;
+}}
+return null;
+}
+var rail=findByHeading(['suits on hangers']);
+var heroThumb=null;
+var imgs=document.querySelectorAll('img');
+for(var j=0;j<imgs.length;j++){
+if((imgs[j].alt||'').indexOf('Unstitched Collection')>-1&&!main.contains(imgs[j])){
+var t=imgs[j];
+while(t.parentElement&&t.parentElement!==document.body)t=t.parentElement;
+heroThumb=t;break;
+}}
+var defs=[
+{key:'suits',name:'Suits (Wash and Wear)',unit:'colours',titles:['suits / unstitched cloth','suits']},
+{key:'luxury-suits',name:'Luxury Suits (Merino Wool)',unit:'colours',titles:['luxury suits']},
+{key:'waistcoats',name:'Waistcoats',unit:'styles',titles:['waistcoats']},
+{key:'coats',name:'Coats',unit:'styles',titles:['coats']},
+{key:'shawls',name:'Shawls',unit:'styles',titles:['shawls']},
+{key:'our-collection',name:'Our Collection',unit:'pictures',titles:['our collection']}
+];
+defs.forEach(function(d){d.el=findByHeading(d.titles);});
+defs=defs.filter(function(d){return d.el;});
+if(!defs.length)return;
+document.querySelectorAll('a,button').forEach(function(el){if(norm(el.textContent).indexOf('whatsapp')>-1)el.remove();});
+var footer=document.querySelector('footer');
+if(footer)footer.classList.add('vs-hidden');
+var wrap=document.createElement('section');
+wrap.id='vs-section-cards';
+wrap.innerHTML='<h2>Shop by Section</h2><p class="vs-sub">Tap a section to see every article in it.</p>';
+var grid=document.createElement('div');grid.className='vs-card-grid';
+wrap.appendChild(grid);
+defs.forEach(function(d){
+var count=d.el.querySelectorAll('article').length||d.el.querySelectorAll('img').length;
+var firstImg=d.el.querySelector('img');
+var card=document.createElement('button');
+card.type='button';card.className='vs-section-card';
+card.setAttribute('aria-label','Open '+d.name);
+var img=document.createElement('img');
+if(firstImg)img.src=firstImg.currentSrc||firstImg.src;
+img.alt=d.name;img.loading='lazy';
+var body=document.createElement('span');body.className='vs-card-body';
+var name=document.createElement('span');name.className='vs-card-name';name.textContent=d.name;
+var line=document.createElement('span');line.className='vs-card-line';
+line.textContent=count+' '+d.unit+' \u203a';
+body.appendChild(name);body.appendChild(line);
+card.appendChild(img);card.appendChild(body);
+card.addEventListener('click',function(){openSection(d);});
+grid.appendChild(card);
+});
+if(rail&&rail.parentElement===main)rail.after(wrap);else main.prepend(wrap);
+var backbar=document.createElement('div');backbar.id='vs-backbar';
+var back=document.createElement('button');back.type='button';back.id='vs-back';
+back.textContent='\u2190 Back to sections';
+back.addEventListener('click',function(){showHome();});
+backbar.appendChild(back);main.prepend(backbar);
+function setHash(h){try{history.replaceState(null,'',h?('#'+h):location.pathname+location.search);}catch(e){}}
+function showOnly(keep){Array.prototype.forEach.call(main.children,function(child){child.classList.toggle('vs-hidden',keep.indexOf(child)===-1);});}
+function showHome(){var keep=[wrap];if(rail)keep.push(rail);showOnly(keep);if(heroThumb)heroThumb.classList.remove('vs-hidden');setHash('');window.scrollTo(0,0);}
+function openSection(d){showOnly([backbar,d.el]);if(heroThumb)heroThumb.classList.add('vs-hidden');setHash(d.key);window.scrollTo(0,0);}
+var menuNames={'suits':'suits','luxury suits':'luxury-suits','waistcoats':'waistcoats','coats':'coats','shawls':'shawls','our collection':'our-collection'};
+document.addEventListener('click',function(e){
+var el=e.target.closest?e.target.closest('button,a'):null;
+if(!el)return;
+var inMenu=el.closest('#menu,#menuCards,nav[aria-label="Shop sections"]');
+if(!inMenu)return;
+var label=norm(el.textContent).replace(/[>\u203a]/g,'').trim();
+var key=menuNames[label];
+if(!key)return;
+var d=defs.filter(function(x){return x.key===key;})[0];
+if(!d)return;
+e.preventDefault();e.stopPropagation();
+var menu=el.closest('#menu,nav[aria-label="Shop sections"]');
+if(menu){var close=Array.prototype.filter.call(menu.querySelectorAll('button'),function(b){return norm(b.textContent)==='\u00d7';})[0];if(close)close.click();}
+openSection(d);
+},true);
+var menu=document.querySelector('#menu,nav[aria-label="Shop sections"]');
+if(menu){
+menu.querySelectorAll('a').forEach(function(a){var t=norm(a.textContent);if(t==='most selling'||t==='new arrivals'||t==='about')a.remove();});
+var search=menu.querySelector('input[type="search"],input[placeholder*="Search"]');
+if(search)search.remove();
+}
+var initial=defs.filter(function(d){return d.key===location.hash.slice(1);})[0];
+if(initial)openSection(initial);else showHome();
+window.addEventListener('hashchange',function(){var d=defs.filter(function(x){return x.key===location.hash.slice(1);})[0];if(d)openSection(d);else if(!location.hash)showHome();});
+})();
+</script>
+<script id="section-cards-menu-patch">
+(function(){
+var routes=[['luxury suits','Open Luxury Suits (Merino Wool)'],['suits','Open Suits (Wash and Wear)'],['waistcoats','Open Waistcoats'],['coats','Open Coats'],['shawls','Open Shawls'],['our collection','Open Our Collection']];
+document.addEventListener('click',function(e){
+var el=e.target.closest?e.target.closest('button,a'):null;
+if(!el)return;
+var menu=el.closest('#menu,nav[aria-label="Shop sections"]');
+if(!menu)return;
+var label=(el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+for(var i=0;i<routes.length;i++){
+if(label.indexOf(routes[i][0])===0){
+var card=document.querySelector('button[aria-label="'+routes[i][1]+'"]');
+if(!card)return;
+e.preventDefault();e.stopPropagation();
+menu.classList.remove('open');
+var burger=document.getElementById('burger');
+if(burger)burger.setAttribute('aria-expanded','false');
+card.click();
+return;
+}}
+},true);
+})();
+</script>
