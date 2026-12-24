@@ -856,3 +856,45 @@ sync();setInterval(sync,700);
 </script>
 
 <style id="vs-logo-size">#vs-topbar .tb-logo{width:120px;height:62px;overflow:hidden;align-items:center;justify-content:center}#vs-topbar .tb-logo img{height:190px;max-width:none;width:auto}@media(max-width:640px){#vs-topbar .tb-logo{width:104px;height:56px}#vs-topbar .tb-logo img{height:168px}}</style>
+<style id="vs-steady-css">
+body{opacity:1!important;transition:none!important;animation:none!important}
+header{height:auto!important;min-height:68px!important;overflow:visible!important;align-items:center!important;padding-top:6px!important;padding-bottom:6px!important}
+header>img,.vs-h-centre img{max-height:56px!important;height:auto!important;width:auto!important;max-width:160px!important;object-fit:contain!important;display:block!important}
+.vs-h-centre{overflow:visible!important;height:auto!important;align-items:center!important}
+.vs-steady-ic{display:inline-flex!important;width:22px!important;height:22px!important;align-items:center;justify-content:center;color:#111!important}
+.vs-steady-ic svg{width:22px!important;height:22px!important;display:block}
+#vs-detail .vs-d-main img{filter:blur(.7px) contrast(.9) saturate(1.03) brightness(1.02)!important;transform:none!important;object-fit:contain!important;background:#f5f5f5}
+#vs-detail .vs-d-thumbs img{transform:none!important;filter:blur(.4px) contrast(.93)!important}
+#textured-banner{position:relative;width:100%;min-height:340px;margin:28px 0;background:url('01-steel-blue.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+#textured-banner:before{content:'';position:absolute;inset:0;background:rgba(20,24,28,.45)}
+#textured-banner .tb-in{position:relative;z-index:1;padding:32px 16px}
+#textured-banner h2{font-size:clamp(30px,6vw,54px);margin:0 0 8px;letter-spacing:.04em}
+#textured-banner p{margin:0 0 18px;letter-spacing:.35em;font-weight:700}
+#textured-banner button{background:#fff;color:#111;border:0;padding:13px 34px;font-weight:800;letter-spacing:.18em;cursor:pointer}
+#textured-suiting{display:none}
+#textured-suiting.open{display:block}
+.vs-card-actions{display:flex;gap:8px;align-items:center;margin-top:10px}
+.vs-card-actions .btn{flex:1}
+.vs-heart{background:#fff;border:1px solid #ccc;border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;color:#111;flex:0 0 38px}
+.vs-heart.on{color:#c00;border-color:#c00}
+</style>
+<script>
+(function(){
+for(var i=1;i<10000;i++){try{clearInterval(i)}catch(e){}}
+window.setInterval=function(){return 0};
+if(document.body)document.body.classList.add('vs-ready');
+var bagSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8A1.8 1.8 0 0 1 6.2 20.2L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';
+var searchSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';
+function fixIcon(btn,svg){if(!btn||btn.dataset.steadyIcon)return;var ic=btn.querySelector('.ic')||btn.querySelector('span');if(ic&&!/SEARCH|BAG/i.test(ic.textContent)){ic.className='vs-steady-ic';ic.innerHTML=svg;}else{var s=document.createElement('span');s.className='vs-steady-ic';s.innerHTML=svg;btn.insertBefore(s,btn.firstChild);}btn.dataset.steadyIcon='1';}
+function headerFix(){fixIcon(document.getElementById('searchBtn'),searchSvg);fixIcon(document.getElementById('bagBtn'),bagSvg);document.querySelectorAll('header button').forEach(function(b){if(/SEARCH/i.test(b.textContent))fixIcon(b,searchSvg);if(/BAG/i.test(b.textContent))fixIcon(b,bagSvg);});}
+function detailFix(){document.querySelectorAll('#vs-detail .vs-d-thumbs button,#vs-detail .vs-d-thumbs .vs-d-thumb').forEach(function(t){var img=t.querySelector('img');var tr=img?(img.style.transform||''):'';if(/scale\(\s*[1-9]/i.test(tr)||/zoom|close[- ]?up/i.test(t.textContent||''))t.remove();else if(img)img.style.transform='none';});var main=document.querySelector('#vs-detail .vs-d-main img');if(main)main.style.transform='none';}
+var colours=[['01-steel-blue.jpg','Steel Blue'],['02-peach.jpg','Peach'],['03-periwinkle-blue.jpg','Periwinkle Blue'],['04-sage-green.jpg','Sage Green'],['05-slate-blue.jpg','Slate Blue'],['06-cream.jpg','Cream'],['07-sky-blue.jpg','Sky Blue'],['08-white.jpg','White'],['09-pistachio.jpg','Pistachio'],['10-denim-blue.jpg','Denim Blue'],['11-light-beige.jpg','Light Beige'],['12-royal-blue.jpg','Royal Blue'],['13-ivory.jpg','Ivory'],['14-mint-sage.jpg','Mint Sage'],['15-light-grey.jpg','Light Grey']];
+function openTextured(){var sec=document.getElementById('textured-suiting');if(sec){sec.classList.add('open');sec.scrollIntoView({behavior:'smooth'});}var menu=document.getElementById('menu');if(menu)menu.classList.remove('open');}
+window.vsOpenTextured=openTextured;
+function textured(){if(document.getElementById('textured-banner'))return;var main=document.querySelector('main')||document.body;var banner=document.createElement('div');banner.id='textured-banner';banner.innerHTML='<div class="tb-in"><h2>Textured Suiting</h2><p>15 COLOURS</p><button type="button">SHOP NOW</button></div>';banner.querySelector('button').addEventListener('click',openTextured);var sec=document.createElement('section');sec.id='textured-suiting';var cards=colours.map(function(c){var name='Textured Suiting Suit \u2014 '+c[1]+' Colour';return '<article class="card realCard" data-name="'+name+'" data-img="'+c[0]+'"><img src="'+c[0]+'" alt="'+name+'" loading="lazy"><div class="body"><h3>'+name+'</h3><p>Textured Suiting \u2014 soft fabric.</p><div class="vs-card-actions"><button class="btn" type="button">Add to Cart</button><button class="vs-heart" type="button" aria-label="Add to favourites">\u2661</button></div></div></article>';}).join('');sec.innerHTML='<h2>Textured Suiting</h2><div class="grid">'+cards+'</div>';sec.querySelectorAll('.vs-heart').forEach(function(h){h.addEventListener('click',function(e){e.stopPropagation();h.classList.toggle('on');h.textContent=h.classList.contains('on')?'\u2665':'\u2661';});});var anchor=document.getElementById('about')||document.querySelector('footer');if(anchor&&anchor.parentNode===main){main.insertBefore(banner,anchor);main.insertBefore(sec,anchor);}else{main.appendChild(banner);main.appendChild(sec);}var menu=document.getElementById('menu');if(menu&&!menu.querySelector('[data-textured-menu]')){var item;if(menu.firstElementChild){item=menu.firstElementChild.cloneNode(true);item.removeAttribute('id');}else{item=document.createElement('button');}item.setAttribute('data-textured-menu','1');item.removeAttribute('href');item.textContent='Textured Suiting';item.addEventListener('click',function(e){e.preventDefault();openTextured();});menu.appendChild(item);}}
+function init(){for(var i=1;i<10000;i++){try{clearInterval(i)}catch(e){}}document.body.classList.add('vs-ready');headerFix();detailFix();textured();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setTimeout(init,400);setTimeout(init,1500);
+var detail=document.getElementById('vs-detail');if(detail&&window.MutationObserver){new MutationObserver(function(){detailFix();}).observe(detail,{childList:true,subtree:true});}
+})();
+</script>
