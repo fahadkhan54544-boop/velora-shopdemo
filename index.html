@@ -580,3 +580,43 @@ document.querySelectorAll('[role="dialog"]:not(#chat)').forEach(function(d){d.re
 })();
 </script>
 <script src="shop.js" defer></script>
+<script id="vs-community-popup">
+(function(){
+function fixRailWording(){
+ document.querySelectorAll('.sub').forEach(function(el){if(el.textContent.indexOf('top-pick')>-1)el.textContent='Five top-pick colours, chosen for every season.';});
+ document.querySelectorAll('.hint').forEach(function(el){el.remove();});
+}
+fixRailWording();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixRailWording);
+setTimeout(fixRailWording,300);setTimeout(fixRailWording,1200);
+var KEY='vsCommunityDismissedUntil',EMAIL='vsCommunityEmail';
+try{if(localStorage.getItem(EMAIL))return;var until=parseInt(localStorage.getItem(KEY)||'0',10);if(until&&until>Date.now())return;}catch(e){}
+function dismiss(){try{localStorage.setItem(KEY,String(Date.now()+7*24*60*60*1000));}catch(e){}close();}
+function close(){var o=document.getElementById('vsCommunityOverlay');if(o)o.remove();}
+function show(){
+ if(document.getElementById('vsCommunityOverlay'))return;
+ var o=document.createElement('div');o.id='vsCommunityOverlay';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Join our community');
+ o.style.cssText='position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box';
+ o.innerHTML='<div style="position:relative;background:#fff;color:#161616;max-width:430px;width:100%;box-sizing:border-box;padding:42px 34px 30px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35);border:1px solid #e3e3e3">'
+ +'<button type="button" id="vsCommunityClose" aria-label="Close" style="position:absolute;top:10px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:#555;cursor:pointer;padding:6px">&times;</button>'
+ +'<div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#8a8a8a;margin-bottom:12px">Virsa-e-Saleem</div>'
+ +'<h2 style="font-family:Georgia,serif;font-weight:500;font-size:32px;line-height:1.15;margin:0 0 14px">Join our community</h2>'
+ +'<p style="font-size:15px;line-height:1.6;color:#444;margin:0 0 22px">Be the first to know about new collections and limited-edition fabrics \u2014 join now!</p>'
+ +'<form id="vsCommunityForm"><input id="vsCommunityEmailInput" type="email" required placeholder="Your email" autocomplete="email" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #bbb;font-size:15px;margin-bottom:12px;outline:none;color:#161616;background:#fff">'
+ +'<button type="submit" style="width:100%;background:#111;color:#fff;border:0;padding:15px;font-size:14px;letter-spacing:.22em;cursor:pointer">YES</button></form>'
+ +'<button type="button" id="vsCommunityNo" style="background:none;border:0;margin-top:16px;font-size:14px;color:#333;text-decoration:underline;cursor:pointer">No thanks</button>'
+ +'<p style="font-size:11px;line-height:1.5;color:#888;margin:18px 0 0">By completing this form, you are signing up to receive our emails and can unsubscribe at any time</p>'
+ +'<div style="display:flex;justify-content:center;gap:22px;margin-top:20px;font-size:13px;color:#333">'
+ +'<a href="#" class="vsCommunitySocial" aria-label="Facebook (coming soon)" title="Facebook \u2014 coming soon" style="color:#333;text-decoration:none;font-weight:700;font-size:18px">f</a>'
+ +'<a href="#" class="vsCommunitySocial" aria-label="Instagram (coming soon)" title="Instagram \u2014 coming soon" style="color:#333;text-decoration:none;font-size:18px">&#9673;</a>'
+ +'<a href="#" class="vsCommunitySocial" aria-label="YouTube (coming soon)" title="YouTube \u2014 coming soon" style="color:#333;text-decoration:none;font-size:18px">&#9654;</a></div></div>';
+ document.body.appendChild(o);
+ document.getElementById('vsCommunityClose').addEventListener('click',dismiss);
+ document.getElementById('vsCommunityNo').addEventListener('click',dismiss);
+ o.addEventListener('click',function(ev){if(ev.target===o)dismiss();});
+ o.querySelectorAll('.vsCommunitySocial').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();});});
+ document.getElementById('vsCommunityForm').addEventListener('submit',function(ev){ev.preventDefault();var v=document.getElementById('vsCommunityEmailInput').value.trim();if(!v)return;try{localStorage.setItem(EMAIL,v);localStorage.setItem(KEY,String(Date.now()+365*24*60*60*1000));}catch(e){}o.querySelector('div').innerHTML='<button type="button" id="vsCommunityClose2" aria-label="Close" style="position:absolute;top:10px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:#555;cursor:pointer;padding:6px">&times;</button><h2 style="font-family:Georgia,serif;font-weight:500;font-size:30px;margin:10px 0 12px">Thank you</h2><p style="font-size:15px;line-height:1.6;color:#444;margin:0">You have joined our community. Be the first to know about new collections and limited-edition fabrics.</p>';document.getElementById('vsCommunityClose2').addEventListener('click',close);setTimeout(close,2200);});
+}
+setTimeout(show,3000);
+})();
+</script>
