@@ -620,3 +620,21 @@ function show(){
 setTimeout(show,3000);
 })();
 </script>
+<script id="vs-hide-coats">
+(function(){
+function hideCoats(){
+ if(document.title.indexOf('Coats')>-1)document.title=document.title.replace(', Coats','').replace('Coats & ','');
+ var sec=document.getElementById('coats');if(sec)sec.remove();
+ document.querySelectorAll('button,a').forEach(function(el){var t=((el.getAttribute('aria-label')||'')+' '+(el.textContent||'')).replace(/\s+/g,' ').trim();if(t==='Coats'||t==='Coats >'||t==='Open Coats'||t==='Open Coats Coats >')el.remove();});
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode()){if(/waistcoats, coats/i.test(walker.currentNode.nodeValue))nodes.push(walker.currentNode);}
+ nodes.forEach(function(n){n.nodeValue=n.nodeValue.replace(/waistcoats, coats and/i,'waistcoats and').replace(/waistcoats, coats &/i,'waistcoats &');});
+ if(location.hash==='#coats'){history.replaceState(null,'',location.pathname+location.search);var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent.indexOf('Back to sections')>-1;})[0];if(b)b.click();}
+}
+hideCoats();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hideCoats);
+setTimeout(hideCoats,300);setTimeout(hideCoats,1200);
+var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){hideCoats();busy=false;});}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('hashchange',hideCoats);
+})();
+</script>
