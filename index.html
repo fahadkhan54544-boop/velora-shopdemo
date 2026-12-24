@@ -239,7 +239,7 @@ function sync(){var open=menu.classList.contains('open');scrim.classList.toggle(
 function close(){menu.classList.remove('open');sync()}
 burger.addEventListener('click',sync);scrim.onclick=close;top.querySelector('#drawerClose').onclick=close;
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-var cats=[['Shawls','shawls'],['Suits','suits'],['Waistcoats','waistcoats'],['Coats','coats']];
+var cats=[['Shawls','shawls'],['Suits','suits'],['Waistcoats','waistcoats'],['Italian Check Wool','italian-check-wool'],['Coats','coats']];
 cards.innerHTML='';
 cats.forEach(function(cat){
  var wrap=document.createElement('div');wrap.className='cat';
@@ -267,7 +267,7 @@ var menu=document.getElementById('menu'),cards=document.getElementById('menuCard
 if(cards.querySelector('.cat'))return;
 cards.innerHTML='';
 function close(){menu.classList.remove('open');if(scrim)scrim.classList.remove('show');document.body.style.overflow=''}
-[['Shawls','shawls'],['Suits','suits'],['Waistcoats','waistcoats'],['Coats','coats']].forEach(function(cat){
+[['Shawls','shawls'],['Suits','suits'],['Waistcoats','waistcoats'],['Italian Check Wool','italian-check-wool'],['Coats','coats']].forEach(function(cat){
  var wrap=document.createElement('div');wrap.className='cat';
  var head=document.createElement('button');head.className='cat-head';head.innerHTML='<span>'+cat[0]+'</span><span>+</span>';
  var panel=document.createElement('div');panel.className='cat-panel';
@@ -510,7 +510,7 @@ function setHash(h){try{history.replaceState(null,'',h?('#'+h):location.pathname
 function showOnly(keep){Array.prototype.forEach.call(main.children,function(child){child.classList.toggle('vs-hidden',keep.indexOf(child)===-1);});}
 function showHome(){var keep=[wrap];if(rail)keep.push(rail);showOnly(keep);if(heroThumb)heroThumb.classList.remove('vs-hidden');setHash('');window.scrollTo(0,0);}
 function openSection(d){showOnly([backbar,d.el]);if(heroThumb)heroThumb.classList.add('vs-hidden');setHash(d.key);window.scrollTo(0,0);}
-var menuNames={'suits':'suits','luxury suits':'luxury-suits','waistcoats':'waistcoats','coats':'coats','shawls':'shawls','our collection':'our-collection'};
+var menuNames={'suits':'suits','luxury suits':'luxury-suits','waistcoats':'waistcoats','italian check wool':'italian-check-wool','coats':'coats','shawls':'shawls','our collection':'our-collection'};
 document.addEventListener('click',function(e){
 var el=e.target.closest?e.target.closest('button,a'):null;
 if(!el)return;
