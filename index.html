@@ -138,7 +138,8 @@ var st=document.createElement('style');st.id='vs-jstyle';st.textContent=[
 '.vs-acc-btn{width:100%;background:none;border:0;padding:19px 4px;display:flex;justify-content:space-between;font:700 14px Arial;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:#111}',
 '.vs-acc-panel{display:none;padding:0 4px 20px;color:#444;line-height:1.7;font-size:15px}.vs-acc-row.open .vs-acc-panel{display:block}',
 '.vs-foot-bottom{text-align:center;margin-top:34px;color:#555;font-size:13px;letter-spacing:1px;line-height:2}',
-'a[href*="wa.me"],a[href*="whatsapp"],#chatBtn,#chatBox{display:none!important}'
+'a[href*="wa.me"],a[href*="whatsapp"],#chatBtn,#chatBox,#vs-cart-btn{display:none!important}',
+'#vs-head-bag{position:relative}.vs-head-badge{position:absolute;top:-4px;right:2px;background:#111;color:#fff;border-radius:50%;min-width:18px;height:18px;display:none;align-items:center;justify-content:center;font-size:11px}'
 ].join('');document.head.appendChild(st);
 var header=document.querySelector('header');
 if(header&&!document.getElementById('vs-head-left')){
@@ -150,7 +151,7 @@ var logoImg=header.querySelector('img');var titleBox=header.querySelector('div')
 if(logoImg)centre.appendChild(logoImg);if(titleBox)centre.appendChild(titleBox);
 var menuWrap=document.createElement('div');menuWrap.className='vs-icon-btn';if(burger)menuWrap.appendChild(burger);var ml=document.createElement('span');ml.textContent='MENU';ml.onclick=function(){if(burger)burger.click();};menuWrap.appendChild(ml);left.appendChild(menuWrap);
 var searchBtn=document.createElement('button');searchBtn.type='button';searchBtn.className='vs-icon-btn';searchBtn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L21 21"></path></svg><span>SEARCH</span>';searchBtn.onclick=function(){openPanel('vs-search-panel');var i=document.getElementById('vs-search-input');if(i){i.value='';renderSearch('');setTimeout(function(){i.focus();},60);}};
-var bagWrap=document.createElement('div');bagWrap.className='vs-icon-btn';bagWrap.id='vs-bag-slot';var bl=document.createElement('span');bl.textContent='BAG';bagWrap.appendChild(bl);
+var bagWrap=document.createElement('button');bagWrap.type='button';bagWrap.className='vs-icon-btn';bagWrap.id='vs-head-bag';bagWrap.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>BAG</span><span class="vs-head-badge" id="vs-head-badge">0</span>';bagWrap.onclick=function(){var b=document.getElementById('vs-cart-btn');if(b)b.click();};
 right.appendChild(searchBtn);right.appendChild(bagWrap);
 header.innerHTML='';header.appendChild(left);header.appendChild(centre);header.appendChild(right);
 }
@@ -193,7 +194,7 @@ nav.querySelector('#vs-nav-bag').onclick=function(){var b=document.getElementByI
 addHearts();renderFavs();paintHearts();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
-setTimeout(build,700);setTimeout(build,1800);setInterval(function(){ensureItalian();addHearts();},1200);
+setTimeout(build,700);setTimeout(build,1800);setInterval(function(){ensureItalian();addHearts();var c=document.getElementById('vs-cart-count');var n=document.getElementById('vs-bag-count');var hb=document.getElementById('vs-head-badge');if(c&&n){n.textContent=c.textContent;n.style.display=(c.textContent&&c.textContent!=='0')?'flex':'none';}if(c&&hb){hb.textContent=c.textContent;hb.style.display=(c.textContent&&c.textContent!=='0')?'flex':'none';}},1200);
 })();</script></body></html>
 <style id="side-menu-layout">
 header{display:grid;grid-template-columns:58px 1fr auto;column-gap:10px;row-gap:2px;padding:12px 18px;text-align:center}
