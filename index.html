@@ -1340,3 +1340,7 @@ window.vsOpenTexturedFixed=doOpen;
 <script id="vs-textured-menu-close">
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('[data-textured-menu]')){['menu','scrim'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('open');});var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded','false');document.body.style.overflow='';document.documentElement.style.overflow='';}},true);
 </script>
+
+<script id="vs-textured-scrim-fix">
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('[data-textured-menu]')){var s=document.getElementById('scrim');if(s)s.classList.remove('show','open');}},true);
+</script>
