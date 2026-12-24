@@ -489,7 +489,7 @@ var card=document.createElement('button');
 card.type='button';card.className='vs-section-card';
 card.setAttribute('aria-label','Open '+d.name);
 var img=document.createElement('img');
-if(firstImg)img.src=firstImg.currentSrc||firstImg.src;
+img.src=(d.key==='shawls'?'shawl-grey.jpg':(firstImg?(firstImg.currentSrc||firstImg.src):''));
 img.alt=d.name;img.loading='lazy';
 var body=document.createElement('span');body.className='vs-card-body';
 var name=document.createElement('span');name.className='vs-card-name';name.textContent=d.name;
