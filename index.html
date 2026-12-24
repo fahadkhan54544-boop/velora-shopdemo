@@ -1097,3 +1097,38 @@ new MutationObserver(function(){fixImported();}).observe(document.documentElemen
 setTimeout(fixImported,600);setTimeout(fixImported,1800);
 })();
 </script>
+<script id="vs-uniform-banners-3">
+(function(){
+function set(el,prop,val){if(el)el.style.setProperty(prop,val,'important');}
+function banner(el,full){
+  set(el,'position','relative');set(el,'display',el.id==='textured-banner'?'flex':'block');
+  if(el.id==='textured-banner'){set(el,'flex-direction','column');set(el,'justify-content','flex-end');set(el,'align-items','flex-start');}
+  set(el,'width',full?'100vw':'100%');set(el,'height','min(58vw,440px)');set(el,'min-height','270px');
+  set(el,'margin',full?'14px 0 14px calc(50% - 50vw)':'0');set(el,'padding',el.id==='textured-banner'?'26px 28px':'0');
+  set(el,'border','0');set(el,'border-radius','0');set(el,'overflow','hidden');set(el,'background-color','#111');
+  set(el,'text-align','left');set(el,'box-sizing','border-box');
+  if(el.id==='textured-banner'){set(el,'background-size','cover');set(el,'background-position','center');set(el,'box-shadow','inset 0 -150px 110px rgba(0,0,0,.45)');}
+  var img=el.querySelector('img');
+  if(img){set(img,'position','absolute');set(img,'inset','0');set(img,'width','100%');set(img,'height','100%');set(img,'max-width','none');set(img,'max-height','none');set(img,'object-fit','cover');set(img,'object-position','center');set(img,'transform','none');set(img,'display','block');set(img,'margin','0');set(img,'border-radius','0');set(img,'z-index','1');}
+  var body=el.querySelector('.vs-card-body');
+  if(body){set(body,'position','absolute');set(body,'left','0');set(body,'right','0');set(body,'bottom','0');set(body,'display','block');set(body,'padding','26px 28px');set(body,'text-align','left');set(body,'background','linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45))');set(body,'box-sizing','border-box');set(body,'z-index','2');}
+  var name=el.querySelector('.vs-card-name')||el.querySelector('h2');
+  if(name){set(name,'display','block');set(name,'font-family','Arial,Helvetica,sans-serif');set(name,'font-weight','300');set(name,'font-size','clamp(26px,6vw,42px)');set(name,'line-height','1.08');set(name,'letter-spacing','.14em');set(name,'text-transform','uppercase');set(name,'color','#fff');set(name,'text-align','left');set(name,'margin','0');set(name,'text-shadow','0 1px 12px rgba(0,0,0,.55)');}
+  var line=el.querySelector('.vs-card-line')||el.querySelector('p');
+  if(line){set(line,'display','block');set(line,'margin','8px 0 0');set(line,'font-family','Arial,Helvetica,sans-serif');set(line,'font-weight','400');set(line,'font-size','12px');set(line,'letter-spacing','3px');set(line,'text-transform','uppercase');set(line,'color','#e8edf2');set(line,'text-align','left');set(line,'text-shadow','0 1px 10px rgba(0,0,0,.55)');}
+  var shop=el.querySelector('.vs-shop-now')||el.querySelector('button')||el.querySelector('a');
+  if(shop&&shop!==el){set(shop,'display','inline-block');set(shop,'margin-top','14px');set(shop,'padding','9px 18px');set(shop,'border','1px solid rgba(255,255,255,.85)');set(shop,'border-radius','999px');set(shop,'background','transparent');set(shop,'color','#fff');set(shop,'font-family','Arial,Helvetica,sans-serif');set(shop,'font-weight','600');set(shop,'font-size','11px');set(shop,'letter-spacing','2.5px');set(shop,'text-transform','uppercase');}
+}
+function apply(){
+  var wrap=document.getElementById('vs-section-cards');
+  if(wrap){set(wrap,'width','100vw');set(wrap,'margin-left','calc(50% - 50vw)');set(wrap,'padding','6px 0 0');set(wrap,'gap','14px');set(wrap,'box-sizing','border-box');}
+  document.querySelectorAll('.vs-section-card').forEach(function(c){banner(c,false);});
+  var imp=document.getElementById('vsImportedBanner');if(imp)banner(imp,true);
+  var tex=document.getElementById('textured-banner');if(tex)banner(tex,true);
+}
+apply();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);
+new MutationObserver(function(){apply();}).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(apply,600);setTimeout(apply,1800);setTimeout(apply,3500);
+})();
+</script>
