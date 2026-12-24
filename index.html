@@ -1223,3 +1223,25 @@ new MutationObserver(function(){fix();}).observe(document.documentElement,{child
 setTimeout(fix,700);setTimeout(fix,1900);setTimeout(fix,3600);setTimeout(fix,6000);
 })();
 </script>
+
+<script id="vs-textured-tap-open">
+(function(){
+function bind(){
+var tex=document.getElementById('textured-banner');
+if(!tex||tex.dataset.vsTapOpen)return;
+tex.dataset.vsTapOpen='1';
+tex.addEventListener('click',function(e){
+if(e.target.closest&&e.target.closest('#textured-grid'))return;
+if(e.target.closest&&e.target.closest('button'))return;
+if(window.vsOpenTextured)window.vsOpenTextured();
+});
+tex.addEventListener('keydown',function(e){
+if((e.key==='Enter'||e.key===' ')&&window.vsOpenTextured){e.preventDefault();window.vsOpenTextured();}
+});
+}
+bind();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+new MutationObserver(bind).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(bind,700);setTimeout(bind,1900);setTimeout(bind,3600);
+})();
+</script>
