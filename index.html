@@ -1245,3 +1245,21 @@ new MutationObserver(bind).observe(document.documentElement,{childList:true,subt
 setTimeout(bind,700);setTimeout(bind,1900);setTimeout(bind,3600);
 })();
 </script>
+
+<script id="vs-shawl-soft-body">
+(function(){
+function soft(){
+document.querySelectorAll('.vs-section-card').forEach(function(card){
+var name=card.querySelector('.vs-card-name');
+var label=(card.getAttribute('aria-label')||'')+' '+(name?name.textContent:'');
+if(!/shawl/i.test(label))return;
+var body=card.querySelector('.vs-card-body');
+if(body)body.style.setProperty('background','transparent','important');
+});
+}
+soft();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',soft);
+new MutationObserver(soft).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(soft,800);setTimeout(soft,2000);setTimeout(soft,3700);setTimeout(soft,6100);
+})();
+</script>
