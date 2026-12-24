@@ -1154,3 +1154,24 @@ new MutationObserver(function(){fix();}).observe(document.documentElement,{child
 setTimeout(fix,600);setTimeout(fix,1800);setTimeout(fix,3500);
 })();
 </script>
+<script id="vs-uniform-banners-5">
+(function(){
+function set(el,p,v){if(el&&el.style)el.style.setProperty(p,v,'important');}
+function fix(){
+  document.querySelectorAll('.vs-section-card,#vsImportedBanner').forEach(function(card){
+    var img=card.querySelector('img');
+    if(img&&img.getAttribute('src')){
+      set(card,'background-image','url("'+img.getAttribute('src')+'")');
+      set(card,'background-size','cover');set(card,'background-position','center');set(card,'background-repeat','no-repeat');
+      set(img,'opacity','0');
+    }
+    var body=card.querySelector('.vs-card-body');
+    if(body)set(body,'background','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.42))');
+  });
+}
+fix();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);
+new MutationObserver(function(){fix();}).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(fix,600);setTimeout(fix,1800);setTimeout(fix,3500);
+})();
+</script>
