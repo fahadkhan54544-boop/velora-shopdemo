@@ -695,3 +695,6 @@ var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestA
 window.addEventListener('hashchange',function(){setTimeout(render,50);setTimeout(addBannerAndMenu,100);});
 })();
 </script>
+<script id="vs-imported-visible">
+(function(){function show(){if(location.hash==='#imported-wash-and-wear'){document.body.style.opacity='1';var m=document.querySelector('main');if(m){m.style.opacity='1';m.style.visibility='visible';}}}show();setInterval(show,500);window.addEventListener('hashchange',function(){setTimeout(show,50);setTimeout(show,400);});})();
+</script>
