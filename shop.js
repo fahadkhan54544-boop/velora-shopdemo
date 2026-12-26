@@ -100,3 +100,29 @@ window.addEventListener('hashchange',function(){setTimeout(apply,80);});
 (function(){function fix(){var b=document.getElementById('vs-cart-btn');if(!b){b=document.createElement('button');b.id='vs-cart-btn';b.type='button';b.setAttribute('aria-label','Open cart');b.title='Cart';var c=[];try{c=JSON.parse(localStorage.getItem('virsa_cart_v1')||'[]');}catch(e){}var n=Array.isArray(c)?c.reduce(function(s,i){return s+(i.qty||1);},0):0;b.innerHTML='<span aria-hidden="true">&#128722;</span><span id="vs-cart-badge">'+n+'</span>';b.addEventListener('click',function(){var d=document.getElementById('vs-drawer'),o=document.getElementById('vs-overlay');if(d)d.classList.add('open');if(o)o.style.display='block';});document.body.appendChild(b);}b.style.cssText='position:fixed;top:12px;right:12px;z-index:9997;width:46px;height:46px;border-radius:999px;background:#232a30;border:2px solid #454f58;color:#fff;cursor:pointer;font-size:21px;line-height:1;padding:0;box-shadow:0 4px 16px rgba(0,0,0,.28)';var badge=document.getElementById('vs-cart-badge');if(badge)badge.style.cssText='position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#fff;color:#14181c;border:2px solid #232a30;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-sizing:border-box';}fix();setTimeout(fix,300);setTimeout(fix,1200);})();
 (function(){var box=document.querySelector('.vs-items');if(box){var d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),last=null;Object.defineProperty(box,'innerHTML',{configurable:true,get:function(){return d.get.call(box);},set:function(v){if(v===last)return;last=v;d.set.call(box,v);}});}var dr=document.getElementById('vs-drawer'),ov=document.getElementById('vs-overlay');if(dr)dr.style.zIndex='10002';if(ov)ov.style.zIndex='10001';var cl=document.querySelector('.vs-close');if(cl){cl.style.position='relative';cl.style.zIndex='2';cl.style.padding='6px 10px';}})();
 (function(){function scan(){if(location.hash!=='#our-collection')return;var imgs=Array.prototype.slice.call(document.querySelectorAll('main img,body img')).filter(function(im){return !im.closest('header,footer,#vs-cart-root,article')&&im.getBoundingClientRect().width>120;});imgs.forEach(function(im,idx){if(im.dataset.vsDone)return;im.dataset.vsDone='1';var name='Virsa-e-Saleem Collection Article '+(idx+1);var btn=document.createElement('button');btn.type='button';btn.className='vs-add';btn.textContent='Add to Cart';btn.setAttribute('aria-label','Add '+name+' to cart');btn.addEventListener('click',function(){var art=document.querySelector('article[data-vs-src="'+CSS.escape(im.src)+'"]');if(!art){art=document.createElement('article');art.dataset.vsSrc=im.src;art.style.display='none';art.innerHTML='<h3>'+name+'</h3><img src="'+im.src+'" alt="'+name+'">';document.body.appendChild(art);}setTimeout(function(){var b=art.querySelector('.vs-add');if(b)b.click();},180);});im.insertAdjacentElement('afterend',btn);});}setInterval(scan,700);scan();})();
+
+/* Virsa-e-Saleem PKR prices + Stripe checkout (links by price) */
+(function(){
+var LINKS={2990:'',3000:'',3500:'',3799:'',4000:'',4500:'',4799:'',4999:'',5499:'',6000:''};
+function priceFor(n){n=(n||'').toLowerCase();
+if(n.indexOf('imported wash')>-1)return 4999;
+if(n.indexOf('italian check wool')>-1)return 5499;
+if(n.indexOf('textured suiting')>-1)return 6000;
+if(n.indexOf('waistcoat')>-1)return 4799;
+if(n.indexOf('luxury merino')>-1)return 4500;
+if(n.indexOf('black shawl')>-1)return 4000;
+if(n.indexOf('khaki shawl')>-1)return 3500;
+if(n.indexOf('grey wool shawl')>-1)return 3799;
+if(n.indexOf('shawl')>-1)return 3000;
+if(n.indexOf('wash and wear')>-1)return 2990;
+return null;}
+function fmt(p){return 'PKR '+p.toLocaleString('en-PK');}
+var st=document.createElement('style');st.textContent='.vs-price{font-weight:700;font-size:1.05rem;margin:.35rem 0;color:#5b4636}.vs-stripe{display:inline-block;margin:.35rem .35rem .35rem 0;padding:.55rem 1rem;border-radius:999px;background:#635bff;color:#fff!important;text-decoration:none;font-weight:600}';document.head.appendChild(st);
+function addPrice(card,name){var p=priceFor(name);if(!p||card.querySelector('.vs-price'))return;
+var d=document.createElement('div');d.className='vs-price';d.textContent=fmt(p);
+var btn=card.querySelector('.vs-add');if(btn)card.insertBefore(d,btn);else card.appendChild(d);
+if(LINKS[p]){var a=document.createElement('a');a.className='vs-stripe';a.href=LINKS[p];a.target='_blank';a.rel='noopener';a.textContent='Buy / Checkout with Stripe';a.addEventListener('click',function(e){e.stopPropagation();});card.appendChild(a);}}
+function scan(){document.querySelectorAll('article').forEach(function(c){var h=c.querySelector('h3,h2');if(h)addPrice(c,h.textContent.trim());});
+document.querySelectorAll('[role="dialog"],dialog,.modal,.product-detail,.detail').forEach(function(c){var h=c.querySelector('h1,h2,h3');if(h)addPrice(c,h.textContent.trim());});}
+var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,80);}).observe(document.documentElement,{childList:true,subtree:true});
+scan();setInterval(scan,1500);})();
