@@ -416,7 +416,7 @@ else init();
 'use strict';
 try{
 var css=[
-'#seo-collections{display:none !important}',
+'#seo-collections{display:none !important}','#menu .price{display:none !important}',
 '.vs-checkout{display:none !important}',
 '#menu button:not([aria-label="Close menu"]),#menu [data-textured-menu]{display:flex !important;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:15px 2px !important;margin:0 !important;background:none !important;border:0;border-bottom:1px solid rgba(20,26,33,.09);border-radius:0;box-shadow:none;color:#141a21 !important;font:500 13px/1.35 Arial,sans-serif !important;letter-spacing:.14em !important;text-transform:uppercase !important;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}',
 '#menu button:not([aria-label="Close menu"]) .vs-menu-chev{flex:0 0 auto;color:#8b96a3;font-size:16px;letter-spacing:0}',
