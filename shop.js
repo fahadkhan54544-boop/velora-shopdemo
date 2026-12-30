@@ -197,8 +197,8 @@ var css=[
 'img.vs-skel-done{animation:vsSkelIn .5s ease both}',
 '@keyframes vsSkelIn{from{opacity:.25;filter:blur(6px) saturate(.6)}to{opacity:1;filter:none}}',
 '/* 3 Tab Pill Glide */',
-'#vs-bottom-nav .vs-tab-pill{position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(160deg,#f4f7fa,#aeb8c2);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:transform .48s cubic-bezier(.22,1.35,.36,1),width .48s cubic-bezier(.22,1.35,.36,1),height .3s ease;pointer-events:none;z-index:0}',
-'#vs-bottom-nav button{position:relative;z-index:1;transition:scale .18s cubic-bezier(.22,1.4,.36,1),color .3s ease}',
+'#vs-bottom-nav .vs-tab-pill{position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(160deg,#e6ecf1,#97a5b3);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:transform .48s cubic-bezier(.22,1.35,.36,1),width .48s cubic-bezier(.22,1.35,.36,1),height .3s ease;pointer-events:none;z-index:0}',
+'#vs-bottom-nav button{position:relative;z-index:1;background:transparent !important;transition:scale .18s cubic-bezier(.22,1.4,.36,1),color .3s ease}',
 '#vs-bottom-nav button.vs-tab-active{color:#141a21 !important}',
 '/* 5 Origin-Aware panels, cart drawer and menu */',
 '.vs-panel.open,#vs-drawer.open{animation:vsOriginIn .4s cubic-bezier(.22,1,.36,1) both;transform-origin:var(--vs-ox,50%) var(--vs-oy,100%)}',
@@ -261,8 +261,8 @@ function movePill(btn,animate){
  var nav=btn.parentElement;if(!nav||nav.offsetParent===null&&getComputedStyle(nav).position==='static')return;
  if(btn.offsetWidth===0)return;
  if(!animate)pill.style.transition='none';
- pill.style.width=btn.offsetWidth+'px';pill.style.height=btn.offsetHeight+'px';
- pill.style.transform='translate('+btn.offsetLeft+'px,'+btn.offsetTop+'px)';
+ pill.style.width=(btn.offsetWidth-12)+'px';pill.style.height=(btn.offsetHeight-10)+'px';
+ pill.style.transform='translate('+(btn.offsetLeft+6)+'px,'+(btn.offsetTop+5)+'px)';
  if(!animate)requestAnimationFrame(function(){pill.style.transition=''})
 }
 function setTab(btn,animate){
