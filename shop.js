@@ -197,7 +197,7 @@ var css=[
 'img.vs-skel-done{animation:vsSkelIn .5s ease both}',
 '@keyframes vsSkelIn{from{opacity:.25;filter:blur(6px) saturate(.6)}to{opacity:1;filter:none}}',
 '/* 3 Tab Pill Glide */',
-'#vs-bottom-nav .vs-tab-pill{position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(160deg,#e6ecf1,#97a5b3);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:transform .48s cubic-bezier(.22,1.35,.36,1),width .48s cubic-bezier(.22,1.35,.36,1),height .3s ease;pointer-events:none;z-index:0}',
+'#vs-bottom-nav .vs-tab-pill{display:block;position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(160deg,#e6ecf1,#97a5b3);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:transform .48s cubic-bezier(.22,1.35,.36,1),width .48s cubic-bezier(.22,1.35,.36,1),height .3s ease;pointer-events:none;z-index:0}',
 '#vs-bottom-nav button{position:relative;z-index:1;background:transparent !important;transition:scale .18s cubic-bezier(.22,1.4,.36,1),color .3s ease}',
 '#vs-bottom-nav button.vs-tab-active{color:#141a21 !important}',
 '/* 5 Origin-Aware panels, cart drawer and menu */',
@@ -258,11 +258,11 @@ function applyOrigin(el){
 var navBtns=[],pill=null,activeTab=null;
 function movePill(btn,animate){
  if(!pill||!btn)return;
- var nav=btn.parentElement;if(!nav||nav.offsetParent===null&&getComputedStyle(nav).position==='static')return;
- if(btn.offsetWidth===0)return;
+ var nav=btn.parentElement;if(!nav)return;var nr=nav.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ if(br.width===0)return;
  if(!animate)pill.style.transition='none';
- pill.style.width=(btn.offsetWidth-12)+'px';pill.style.height=(btn.offsetHeight-10)+'px';
- pill.style.transform='translate('+(btn.offsetLeft+6)+'px,'+(btn.offsetTop+5)+'px)';
+ pill.style.width=(br.width-12)+'px';pill.style.height=(br.height-10)+'px';
+ pill.style.transform='translate('+(br.left-nr.left+6)+'px,'+(br.top-nr.top+5)+'px)';
  if(!animate)requestAnimationFrame(function(){pill.style.transition=''})
 }
 function setTab(btn,animate){
@@ -388,7 +388,7 @@ document.addEventListener('click',function(e){
 });
 
 function scan(){
- setupNav();setupPanels();scanImgs(document);
+ setupNav();if(pill&&activeTab&&pill.offsetWidth===0)movePill(activeTab,false);setupPanels();scanImgs(document);
  $$('.btn,.vs-d-cart,.vs-checkout,.vs-fav-add').forEach(magnetic);
  $$('.card').forEach(tilt);
  $$('a,button').forEach(function(el){if(isWhatsApp(el))holdable(el)});
