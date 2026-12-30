@@ -175,3 +175,236 @@ var busy=false;function run(){if(busy)return;busy=true;try{scan();}catch(e){}bus
 /* v9 search + favourites range prices */(function(){function lab(n){n=(n||'').toLowerCase();if(n.indexOf('imported')>-1)return 'PKR 4,999';if(n.indexOf('italian')>-1)return 'PKR 5,499';if(n.indexOf('textured')>-1)return 'PKR 6,000';if(n.indexOf('waistcoat')>-1)return 'PKR 1,800 \u2013 2,000 per metre';if(n.indexOf('merino')>-1)return 'PKR 5,250 \u2013 5,500';if(n.indexOf('shawl')>-1){if(n.indexOf('black')>-1||n.indexOf('blue')>-1)return 'PKR 4,000';if(n.indexOf('khaki')>-1)return 'PKR 3,500';return 'PKR 3,000';}if(n.indexOf('wash and wear')>-1)return 'PKR 2,300 \u2013 2,500';return null;}
 function scan(){document.querySelectorAll('h4').forEach(function(h){var l=lab(h.textContent);if(!l)return;var nx=h.nextElementSibling;if(nx&&nx.classList&&nx.classList.contains('vs-range-price')){if(nx.textContent!==l)nx.textContent=l;return;}var d=document.createElement('div');d.className='vs-price2 vs-range-price';d.textContent=l;h.insertAdjacentElement('afterend',d);});document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim();if(!b.querySelector('img')||t.indexOf('PKR')>-1||/COLOURS|SHOP NOW|PICTURES/.test(t))return;var l=lab(t);if(!l||b.querySelector('.vs-range-price'))return;var s=document.createElement('span');s.className='vs-price2 vs-range-price';s.textContent=' \u2014 '+l;b.appendChild(s);});}
 var busy=false;function run(){if(busy)return;busy=true;try{scan();}catch(e){}busy=false;}run();new MutationObserver(function(){setTimeout(run,30);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});document.addEventListener('click',function(){setTimeout(run,60);setTimeout(run,350);},true);document.addEventListener('input',function(){setTimeout(run,60);},true);})();
+
+
+/* v10 premium micro-interactions 2026-12-30 (additive only: no prices, cart, checkout or content changes)
+   1 Search Expand  2 Skeleton Handoff  3 Tab Pill Glide  4 Toggle Squash  5 Origin-Aware drawer/menu
+   6 Magnetic Button (desktop)  7 Button to Progress  8 Velocity Tilt (desktop)  9 Hold to Confirm  10 Liquid Heart */
+(function(){
+'use strict';
+try{
+var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+var css=[
+'/* 4 Toggle Squash: scale is independent of transform, so it composes with existing motion */',
+'button,.btn,a.btn{transition:scale .18s cubic-bezier(.22,1.4,.36,1)}',
+'button:active,.btn:active,a.btn:active{scale:.965 .92}',
+'#vs-bottom-nav button:active{scale:.94 .9}',
+'button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c7ced6;outline-offset:2px}',
+'/* 2 Skeleton Handoff: silver shimmer placeholder, image fades in over it */',
+'img.vs-skel{background:linear-gradient(100deg,#262e38 40%,#49545f 50%,#262e38 60%);background-size:200% 100%;animation:vsShimmer 1.25s linear infinite;color:transparent}',
+'@keyframes vsShimmer{to{background-position:-200% 0}}',
+'img.vs-skel-done{animation:vsSkelIn .5s ease both}',
+'@keyframes vsSkelIn{from{opacity:.25;filter:blur(6px) saturate(.6)}to{opacity:1;filter:none}}',
+'/* 3 Tab Pill Glide */',
+'#vs-bottom-nav .vs-tab-pill{position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(160deg,#f4f7fa,#aeb8c2);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:transform .48s cubic-bezier(.22,1.35,.36,1),width .48s cubic-bezier(.22,1.35,.36,1),height .3s ease;pointer-events:none;z-index:0}',
+'#vs-bottom-nav button{position:relative;z-index:1;transition:scale .18s cubic-bezier(.22,1.4,.36,1),color .3s ease}',
+'#vs-bottom-nav button.vs-tab-active{color:#141a21 !important}',
+'/* 5 Origin-Aware panels, cart drawer and menu */',
+'.vs-panel.open,#vs-drawer.open{animation:vsOriginIn .4s cubic-bezier(.22,1,.36,1) both;transform-origin:var(--vs-ox,50%) var(--vs-oy,100%)}',
+'#menu.open{animation:vsOriginIn .36s cubic-bezier(.22,1,.36,1) both;transform-origin:var(--vs-ox,92%) var(--vs-oy,0%)}',
+'@keyframes vsOriginIn{from{opacity:.35;transform:scale(.955) translateY(14px)}to{opacity:1;transform:none}}',
+'/* 1 Search Expand: field grows out of the search icon side */',
+'#vs-search-panel.open .vs-search-box{animation:vsSearchExpand .5s cubic-bezier(.22,1.15,.36,1) both;transform-origin:100% 50%}',
+'@keyframes vsSearchExpand{from{clip-path:inset(0 0 0 calc(100% - 52px) round 16px);opacity:.4}to{clip-path:inset(0 0 0 0 round 16px);opacity:1}}',
+'#vs-search-panel.open #vs-search-input{animation:vsSearchText .55s ease both}',
+'@keyframes vsSearchText{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}',
+'/* 7 Button to Progress + 9 Hold to Confirm share a silver progress bar */',
+'.vs-progress,.vs-hold{position:relative;overflow:hidden}',
+'.vs-progress::after,.vs-hold::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#8b96a3,#eef1f4,#8b96a3);transform-origin:0 50%;transform:scaleX(0)}',
+'.vs-progress::after{animation:vsBarFill .55s cubic-bezier(.22,1,.36,1) both}',
+'.vs-progress.vs-progress-done::after{animation:none;transform:scaleX(1);background:#9fb8a4}',
+'.vs-hold.vs-holding::after{transition:transform .65s linear;transform:scaleX(1)}',
+'@keyframes vsBarFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}',
+'/* 10 Liquid Heart: fill rises with a soft wave behind the glyph */',
+'.vs-heart,.vs-d-heart,.vsImportedHeart{position:relative;overflow:hidden;isolation:isolate}',
+'.vs-liquid::before{content:"";position:absolute;left:-25%;right:-25%;bottom:-12%;height:130%;z-index:-1;border-radius:42% 58% 0 0/14% 18% 0 0;background:linear-gradient(180deg,rgba(200,16,46,.28),rgba(200,16,46,.5));animation:vsLiquidRise .65s cubic-bezier(.22,1,.36,1) both}',
+'@keyframes vsLiquidRise{from{transform:translateY(102%) rotate(-4deg)}55%{transform:translateY(8%) rotate(2.5deg)}to{transform:translateY(0) rotate(0)}}',
+'/* 6 Magnetic + 8 Velocity Tilt easing (desktop, set from JS) */',
+'.vs-magnetic{will-change:transform}',
+'.card.vs-tilt{will-change:transform;transition:transform .18s ease-out}',
+'@media (prefers-reduced-motion: reduce){button,.btn,a.btn,#vs-bottom-nav .vs-tab-pill{transition:none}img.vs-skel,img.vs-skel-done,.vs-panel.open,#vs-drawer.open,#menu.open,#vs-search-panel.open .vs-search-box,#vs-search-panel.open #vs-search-input,.vs-progress::after,.vs-liquid::before{animation:none}button:active,.btn:active{scale:1}}'
+].join('\n');
+var st=document.createElement('style');st.id='vs-micro-css';st.textContent=css;(document.head||document.documentElement).appendChild(st);
+if(REDUCED)return;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+/* 2 Skeleton Handoff */
+function skel(img){
+ if(!img||img.dataset.vsSkel)return;img.dataset.vsSkel='1';
+ if(img.complete&&img.naturalWidth>0)return;
+ img.classList.add('vs-skel');
+ function done(){img.classList.remove('vs-skel');img.classList.add('vs-skel-done');setTimeout(function(){img.classList.remove('vs-skel-done')},560)}
+ img.addEventListener('load',done,{once:true});
+ img.addEventListener('error',function(){img.classList.remove('vs-skel')},{once:true});
+}
+function scanImgs(root){$$('main img,.vs-panel img,#vs-drawer img,.card img,section img',root).forEach(function(i){if(!i.closest('header'))skel(i)})}
+
+/* 5 Origin-Aware: remember where the opening tap/click came from */
+var lastTrigger=null;
+document.addEventListener('pointerdown',function(e){
+ var t=e.target.closest&&e.target.closest('button,a');if(!t)return;
+ var r=t.getBoundingClientRect();lastTrigger={x:r.left+r.width/2,y:r.top+r.height/2};
+},true);
+function applyOrigin(el){
+ if(!el||!lastTrigger)return;
+ el.style.setProperty('--vs-ox',Math.round(lastTrigger.x)+'px');
+ el.style.setProperty('--vs-oy',Math.round(lastTrigger.y)+'px');
+}
+
+/* 3 Tab Pill Glide */
+var navBtns=[],pill=null,activeTab=null;
+function movePill(btn,animate){
+ if(!pill||!btn)return;
+ var nav=btn.parentElement;if(!nav||nav.offsetParent===null&&getComputedStyle(nav).position==='static')return;
+ if(btn.offsetWidth===0)return;
+ if(!animate)pill.style.transition='none';
+ pill.style.width=btn.offsetWidth+'px';pill.style.height=btn.offsetHeight+'px';
+ pill.style.transform='translate('+btn.offsetLeft+'px,'+btn.offsetTop+'px)';
+ if(!animate)requestAnimationFrame(function(){pill.style.transition=''})
+}
+function setTab(btn,animate){
+ if(!btn)return;activeTab=btn;
+ navBtns.forEach(function(b){b.classList.toggle('vs-tab-active',b===btn);if(b===btn)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ movePill(btn,animate!==false);
+}
+function tabFor(id){return navBtns.filter(function(b){return b.id===id})[0]}
+function setupNav(){
+ var nav=document.getElementById('vs-bottom-nav');if(!nav||nav.dataset.vsMicro)return;
+ navBtns=$$('button',nav);if(!navBtns.length)return;
+ nav.dataset.vsMicro='1';
+ pill=document.createElement('span');pill.className='vs-tab-pill';pill.setAttribute('aria-hidden','true');
+ nav.insertBefore(pill,nav.firstChild);
+ navBtns.forEach(function(b){b.addEventListener('click',function(){setTab(b)})});
+ setTab(tabFor('vs-nav-home')||navBtns[0],false);
+ window.addEventListener('resize',function(){movePill(activeTab,false)});
+}
+function syncTabFromPanels(){
+ var map=[['vs-search-panel','vs-nav-search'],['vs-fav-panel','vs-nav-fav'],['vs-cart-panel','vs-nav-bag']];
+ for(var i=0;i<map.length;i++){var p=document.getElementById(map[i][0]);if(p&&p.classList.contains('open')){setTab(tabFor(map[i][1]));return}}
+ var dr=document.getElementById('vs-drawer');
+ if(dr&&dr.classList.contains('open')){setTab(tabFor('vs-nav-bag'));return}
+ if(activeTab&&activeTab.id!=='vs-nav-home')setTab(tabFor('vs-nav-home'));
+}
+
+/* 1 + 5: watch panels / drawer / menu opening */
+var watched=new WeakSet();
+function watchOpen(el){
+ if(!el||watched.has(el))return;watched.add(el);
+ new MutationObserver(function(){
+  if(el.classList.contains('open')){applyOrigin(el);syncTabFromPanels()}
+  else syncTabFromPanels();
+ }).observe(el,{attributes:true,attributeFilter:['class']});
+}
+function setupPanels(){
+ $$('.vs-panel').forEach(watchOpen);
+ watchOpen(document.getElementById('vs-drawer'));
+ watchOpen(document.getElementById('menu'));
+}
+
+/* 6 Magnetic Button (desktop primary actions) */
+function magnetic(el){
+ if(!FINE||el.dataset.vsMag)return;el.dataset.vsMag='1';el.classList.add('vs-magnetic');
+ el.addEventListener('pointermove',function(e){
+  var r=el.getBoundingClientRect();
+  var dx=clamp((e.clientX-(r.left+r.width/2))*.16,-5,5);
+  var dy=clamp((e.clientY-(r.top+r.height/2))*.22,-4,4);
+  el.style.transition='transform .14s ease-out';
+  el.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
+ });
+ el.addEventListener('pointerleave',function(){
+  el.style.transition='transform .45s cubic-bezier(.22,1.4,.36,1)';el.style.transform='';
+ });
+}
+
+/* 8 Velocity Tilt (desktop product cards, subtle) */
+function tilt(card){
+ if(!FINE||card.dataset.vsTilt)return;card.dataset.vsTilt='1';card.classList.add('vs-tilt');
+ var lx=null,lt=0;
+ card.addEventListener('pointermove',function(e){
+  var now=performance.now(),vx=0;
+  if(lx!==null&&now>lt)vx=(e.clientX-lx)/(now-lt);
+  lx=e.clientX;lt=now;
+  var r=card.getBoundingClientRect();
+  var ry=clamp(vx*2.4,-3,3)+clamp(((e.clientX-r.left)/r.width-.5)*2.4,-1.2,1.2);
+  var rx=clamp((.5-(e.clientY-r.top)/r.height)*2.4,-1.6,1.6);
+  card.style.transform='perspective(900px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-3px)';
+ });
+ card.addEventListener('pointerleave',function(){lx=null;card.style.transform=''}) ;
+}
+
+/* 9 Hold to Confirm: press-and-hold fills, then confirms; a normal tap still works */
+var suppressClickUntil=0;
+document.addEventListener('click',function(e){
+ if(e.isTrusted&&Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation()}
+},true);
+function holdable(el){
+ if(el.dataset.vsHold)return;el.dataset.vsHold='1';el.classList.add('vs-hold');
+ if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',((el.textContent||'Order on WhatsApp').trim())+' — tap, or press and hold to confirm');
+ var timer=null;
+ function cancel(){if(timer)clearTimeout(timer);timer=null;el.classList.remove('vs-holding')}
+ el.addEventListener('pointerdown',function(){
+  cancel();
+  requestAnimationFrame(function(){el.classList.add('vs-holding')});
+  timer=setTimeout(function(){
+   timer=null;el.classList.remove('vs-holding');
+   suppressClickUntil=Date.now()+700;
+   el.click();
+  },680);
+ });
+ ['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,cancel)});
+}
+function isWhatsApp(el){
+ var t=(el.textContent||'').toUpperCase();
+ return /WHATSAPP/.test(t)||(el.getAttribute&&/wa\.me|whatsapp/.test(el.getAttribute('href')||''));
+}
+
+/* 7 Button to Progress + 10 Liquid Heart (delegated, never blocks the real action) */
+document.addEventListener('click',function(e){
+ var heart=e.target.closest&&e.target.closest('.vs-heart,.vs-d-heart,.vsImportedHeart');
+ if(heart){
+  setTimeout(function(){
+   var on=heart.classList.contains('on')||(heart.textContent||'').indexOf('\u2665')>-1;
+   if(on){heart.classList.remove('vs-liquid');void heart.offsetWidth;heart.classList.add('vs-liquid')}
+   else heart.classList.remove('vs-liquid');
+  },30);
+ }
+ var btn=e.target.closest&&e.target.closest('.vs-d-cart,.vs-fav-add,.vsImportedCart,.card .btn,button');
+ if(!btn||btn.dataset.vsBusy)return;
+ var label=(btn.textContent||'').trim();
+ if(!/add to cart|add to bag/i.test(label))return;
+ btn.dataset.vsBusy='1';
+ var original=btn.innerHTML;
+ btn.classList.add('vs-progress');btn.textContent='Adding\u2026';
+ setTimeout(function(){
+  btn.classList.add('vs-progress-done');btn.textContent='\u2713 Added';
+  setTimeout(function(){
+   btn.classList.remove('vs-progress','vs-progress-done');
+   btn.innerHTML=original;delete btn.dataset.vsBusy;
+  },1250);
+ },560);
+});
+
+function scan(){
+ setupNav();setupPanels();scanImgs(document);
+ $$('.btn,.vs-d-cart,.vs-checkout,.vs-fav-add').forEach(magnetic);
+ $$('.card').forEach(tilt);
+ $$('a,button').forEach(function(el){if(isWhatsApp(el))holdable(el)});
+}
+function init(){
+ scan();
+ var t=null;
+ new MutationObserver(function(muts){
+  muts.forEach(function(m){
+   if(m.type==='attributes'&&m.target.tagName==='IMG'){delete m.target.dataset.vsSkel;skel(m.target)}
+  });
+  clearTimeout(t);t=setTimeout(scan,120);
+ }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ setTimeout(scan,700);setTimeout(scan,1800);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+}catch(err){/* micro-interactions must never break the shop */}
+})();
