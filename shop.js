@@ -418,7 +418,7 @@ try{
 var css=[
 '#seo-collections{display:none !important}',
 '.vs-checkout{display:none !important}',
-'#menu button:not([aria-label="Close menu"]){display:flex !important;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:15px 2px !important;margin:0 !important;background:none !important;border:0;border-bottom:1px solid rgba(20,26,33,.09);border-radius:0;box-shadow:none;color:#141a21 !important;font:500 13px/1.35 Arial,sans-serif !important;letter-spacing:.14em !important;text-transform:uppercase !important;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}',
+'#menu button:not([aria-label="Close menu"]),#menu [data-textured-menu]{display:flex !important;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:15px 2px !important;margin:0 !important;background:none !important;border:0;border-bottom:1px solid rgba(20,26,33,.09);border-radius:0;box-shadow:none;color:#141a21 !important;font:500 13px/1.35 Arial,sans-serif !important;letter-spacing:.14em !important;text-transform:uppercase !important;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}',
 '#menu button:not([aria-label="Close menu"]) .vs-menu-chev{flex:0 0 auto;color:#8b96a3;font-size:16px;letter-spacing:0}',
 '#menu .note{font-size:11.5px;line-height:1.55;color:#7d8791}'
 ].join('\n');
@@ -427,14 +427,14 @@ function clean(){
  var seo=document.getElementById('seo-collections');if(seo)seo.remove();
  document.querySelectorAll('.vs-checkout').forEach(function(b){b.remove()});
  document.querySelectorAll('#vs-drawer div,.vs-cart-foot div').forEach(function(d){if(/online checkout coming soon/i.test(d.textContent||''))d.remove()});
- document.querySelectorAll('#menu button').forEach(function(b){
+ document.querySelectorAll('#menu button,#menu [data-textured-menu]').forEach(function(b){
   if(b.getAttribute('aria-label')==='Close menu')return;
   var t=(b.textContent||'').replace(/\s+/g,' ').trim();
   if(!t||t==='\u00d7')return;
   var name=t.replace(/\s*[\u2014\-]\s*PKR.*$/i,'').replace(/\s*PKR.*$/i,'').replace(/\s*[>\u203a]+\s*$/,'').trim();
   if(!name)return;
   var want=name+' \u203a';
-  if(b.dataset.vsCleanMenu===want&&b.querySelector('.vs-menu-chev'))return;
+  if(b.dataset.vsCleanMenu===want&&b.querySelector('.vs-menu-chev')&&!/PKR/i.test(t))return;
   b.dataset.vsCleanMenu=want;
   b.textContent='';
   var s=document.createElement('span');s.textContent=name;b.appendChild(s);
