@@ -156,7 +156,7 @@ var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,100
 
 /* v7 price ranges */
 (function(){var WA='923711957714';
-function info(n){n=(n||'').toLowerCase();if(n.indexOf('imported')>-1)return[4999,4999,'PKR 4,999'];if(n.indexOf('italian')>-1)return[5499,5499,'PKR 5,499'];if(n.indexOf('textured')>-1)return[6000,6000,'PKR 6,000'];if(n.indexOf('waistcoat')>-1)return[1800,2000,'PKR 1,800 \u2013 2,000 per metre'];if(n.indexOf('merino')>-1)return[5250,5500,'PKR 5,250 \u2013 5,500'];if(n.indexOf('shawl')>-1){if(n.indexOf('black')>-1||n.indexOf('blue')>-1)return[4000,4000,'PKR 4,000'];if(n.indexOf('khaki')>-1)return[3500,3500,'PKR 3,500'];return[3000,3000,'PKR 3,000'];}if(n.indexOf('wash and wear')>-1)return[2300,2500,'PKR 2,300 \u2013 2,500'];return null;}
+function info(n){n=(n||'').toLowerCase();if(n.indexOf('imported')>-1)return[4999,4999,'PKR 4,999'];if(n.indexOf('italian')>-1)return[5499,5499,'PKR 5,499'];if(n.indexOf('textured')>-1)return[6000,6000,'PKR 6,000'];if(n.indexOf('waistcoat')>-1)return[2000,2000,'PKR 1,800 \u2013 2,000 per metre'];if(n.indexOf('merino')>-1)return[5500,5500,'PKR 5,250 \u2013 5,500'];if(n.indexOf('shawl')>-1){if(n.indexOf('black')>-1||n.indexOf('blue')>-1)return[4000,4000,'PKR 4,000'];if(n.indexOf('khaki')>-1)return[3500,3500,'PKR 3,500'];return[3000,3000,'PKR 3,000'];}if(n.indexOf('wash and wear')>-1)return[2500,2500,'PKR 2,300 \u2013 2,500'];return null;}
 function fmt(x){return x.toLocaleString('en-US');}
 function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);}
 function fixText(s){return s.replace(/PKR 2,990/g,'PKR 2,300 \u2013 2,500').replace(/PKR 4,500/g,'PKR 5,250 \u2013 5,500').replace(/PKR 4,799/g,'PKR 1,800 \u2013 2,000 per metre');}
