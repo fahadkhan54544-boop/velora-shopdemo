@@ -272,12 +272,12 @@ function setTab(btn,animate){
 }
 function tabFor(id){return navBtns.filter(function(b){return b.id===id})[0]}
 function setupNav(){
- var nav=document.getElementById('vs-bottom-nav');if(!nav)return;if(nav.dataset.vsMicro&&pill&&pill.parentElement===nav)return;
+ var nav=document.getElementById('vs-bottom-nav');if(!nav)return;
  navBtns=$$('button',nav);if(!navBtns.length)return;
- nav.dataset.vsMicro='1';
+ nav.dataset.vsMicro='1';if(pill&&pill.parentElement===nav){if(activeTab&&document.contains(activeTab)&&!nav.querySelector('.vs-tab-active'))setTab(activeTab,false);return}
  pill=document.createElement('span');pill.className='vs-tab-pill';pill.setAttribute('aria-hidden','true');
  nav.insertBefore(pill,nav.firstChild);
- navBtns.forEach(function(b){b.addEventListener('click',function(){setTab(b)})});
+ navBtns.forEach(function(b){if(b.dataset.vsTabBound)return;b.dataset.vsTabBound='1';b.addEventListener('click',function(){setTab(b)})});
  setTab(tabFor('vs-nav-home')||navBtns[0],false);
  window.addEventListener('resize',function(){movePill(activeTab,false)});
 }
@@ -371,7 +371,7 @@ document.addEventListener('click',function(e){
    else heart.classList.remove('vs-liquid');
   },30);
  }
- var btn=e.target.closest&&e.target.closest('.vs-d-cart,.vs-fav-add,.vsImportedCart,.card .btn,button');
+ var tabBtn=e.target.closest&&e.target.closest('#vs-bottom-nav button');if(tabBtn){setupNav();setTab(tabBtn)}var btn=e.target.closest&&e.target.closest('.vs-d-cart,.vs-fav-add,.vsImportedCart,.card .btn,button');
  if(!btn||btn.dataset.vsBusy)return;
  var label=(btn.textContent||'').trim();
  if(!/add to cart|add to bag/i.test(label))return;
@@ -402,7 +402,7 @@ function init(){
   });
   clearTimeout(t);t=setTimeout(scan,120);
  }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
- setTimeout(scan,700);setTimeout(scan,1800);
+ setTimeout(scan,700);setTimeout(scan,1800);setInterval(scan,2500);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
 else init();
