@@ -199,7 +199,7 @@ var css=[
 '/* 3 Tab Pill Glide */',
 '#vs-bottom-nav .vs-tab-pill{display:block;position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(160deg,#e6ecf1,#97a5b3);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:transform .48s cubic-bezier(.22,1.35,.36,1),width .48s cubic-bezier(.22,1.35,.36,1),height .3s ease;pointer-events:none;z-index:0}',
 '#vs-bottom-nav button{position:relative;z-index:1;background:transparent !important;transition:scale .18s cubic-bezier(.22,1.4,.36,1),color .3s ease}',
-'#vs-bottom-nav button.vs-tab-active{color:#141a21 !important}',
+'#vs-bottom-nav button.vs-tab-active{color:#141a21 !important;background:linear-gradient(160deg,#e6ecf1,#97a5b3) !important;background-clip:padding-box;border:5px solid transparent;border-radius:999px}',
 '/* 5 Origin-Aware panels, cart drawer and menu */',
 '.vs-panel.open,#vs-drawer.open{animation:vsOriginIn .4s cubic-bezier(.22,1,.36,1) both;transform-origin:var(--vs-ox,50%) var(--vs-oy,100%)}',
 '#menu.open{animation:vsOriginIn .36s cubic-bezier(.22,1,.36,1) both;transform-origin:var(--vs-ox,92%) var(--vs-oy,0%)}',
@@ -272,7 +272,7 @@ function setTab(btn,animate){
 }
 function tabFor(id){return navBtns.filter(function(b){return b.id===id})[0]}
 function setupNav(){
- var nav=document.getElementById('vs-bottom-nav');if(!nav||nav.dataset.vsMicro)return;
+ var nav=document.getElementById('vs-bottom-nav');if(!nav)return;if(nav.dataset.vsMicro&&pill&&pill.parentElement===nav)return;
  navBtns=$$('button',nav);if(!navBtns.length)return;
  nav.dataset.vsMicro='1';
  pill=document.createElement('span');pill.className='vs-tab-pill';pill.setAttribute('aria-hidden','true');
