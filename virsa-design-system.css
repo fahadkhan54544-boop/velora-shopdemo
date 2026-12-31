@@ -1,0 +1,117 @@
+/* Virsa-e-Saleem design system — 7 methods (2027-01-01)
+   1 Design System tokens · 2 Eight-point grid · 3 Type scale
+   4 60-30-10 colour rule · 7 Micro-interactions (5 Three.js hero and
+   6 ScrollTrigger live in virsa-seven-methods.js) */
+
+:root{
+  /* 1 — Design tokens */
+  --vs-bg:#f4f5f6;            /* 60% light grey/white base */
+  --vs-surface:#ffffff;
+  --vs-ink:#171c21;           /* 30% charcoal */
+  --vs-ink-2:#39424b;
+  --vs-silver:#98a3ab;
+  --vs-silver-soft:#dde2e6;
+  --vs-gold:#b08d3e;          /* 10% gold accent, used sparingly */
+  --vs-gold-soft:#d8bc7a;
+  --vs-radius-s:8px; --vs-radius-m:16px; --vs-radius-l:24px;
+  --vs-shadow-1:0 2px 8px rgba(23,28,33,.08);
+  --vs-shadow-2:0 16px 40px rgba(23,28,33,.16);
+  --vs-ease:cubic-bezier(.22,.61,.36,1);
+  --vs-dur:180ms;
+  /* 2 — Eight-point spacing grid (4px half-step only where noted) */
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px;
+  --sp-5:40px; --sp-6:48px; --sp-8:64px; --sp-10:80px;
+  /* 3 — Modular type scale (1.25 ratio) */
+  --fs-xs:12px; --fs-sm:14px; --fs-base:16px; --fs-lg:20px;
+  --fs-xl:24px; --fs-2xl:32px; --fs-3xl:40px;
+  --fs-display:clamp(32px,6vw,56px);
+  --lh-tight:1.15; --lh-body:1.6;
+  --font-display:Georgia,'Times New Roman',serif;
+  --font-body:-apple-system,'Segoe UI',Arial,Helvetica,sans-serif;
+}
+
+/* 4 — 60-30-10: light base dominates, charcoal carries structure,
+   gold appears only on accents (rules, focus, prices, active states) */
+body{background:var(--vs-bg)!important;color:var(--vs-ink);
+  font-family:var(--font-body);font-size:var(--fs-base);line-height:var(--lh-body)}
+main{background:var(--vs-bg)}
+h1,h2,h3,.vs-card-name{font-family:var(--font-display);line-height:var(--lh-tight)}
+section>h2{font-size:clamp(var(--fs-xl),4vw,var(--fs-2xl));margin:0 0 var(--sp-1)}
+.card h3,article.card h3{font-size:var(--fs-lg);margin:0 0 var(--sp-1)}
+.sub,.card p,article.card p{font-size:var(--fs-sm);line-height:var(--lh-body)}
+.price{color:var(--vs-gold)!important;font-size:var(--fs-lg)}
+.note{font-size:var(--fs-xs)}
+
+/* 2 — Eight-point grid rhythm */
+main{padding:var(--sp-3) var(--sp-2) var(--sp-8)}
+section{padding:var(--sp-6) 0}
+.grid{gap:var(--sp-3)!important}
+.card .body,article.card .body{padding:var(--sp-2)!important}
+header{padding:var(--sp-1) var(--sp-2)!important}
+#vs-section-cards .vs-card-grid{gap:var(--sp-2)!important}
+#vs-section-cards .vs-card-body{padding:var(--sp-8) var(--sp-3) var(--sp-3)!important}
+#hangerShowcase{padding:var(--sp-6) var(--sp-2)!important;border-radius:var(--vs-radius-l)}
+#hangerShowcase h2{font-size:clamp(var(--fs-xl),4vw,var(--fs-2xl));margin:0 0 var(--sp-1)}
+#hangerShowcase .sub{margin:0 0 var(--sp-3)}
+@media(max-width:760px){
+  main{padding:var(--sp-2) var(--sp-2) var(--sp-6)}
+  section{padding:var(--sp-4) 0}
+  .grid{gap:var(--sp-2)!important}
+  #hangerShowcase{padding:var(--sp-4) var(--sp-2)!important}
+}
+
+/* Buttons & cards from the token set */
+.btn,.vs-add,.vs-fav-add{min-height:48px;padding:12px var(--sp-3)!important;
+  border-radius:var(--vs-radius-s)!important;font-size:var(--fs-sm)!important;
+  letter-spacing:.08em;transition:transform var(--vs-dur) var(--vs-ease),
+  box-shadow var(--vs-dur) var(--vs-ease),background var(--vs-dur) var(--vs-ease)}
+.card,article.card{border-radius:var(--vs-radius-m)!important;box-shadow:var(--vs-shadow-1);
+  transition:transform var(--vs-dur) var(--vs-ease),box-shadow var(--vs-dur) var(--vs-ease)}
+.vs-shop-now{border-bottom-color:var(--vs-gold-soft)!important;
+  transition:letter-spacing var(--vs-dur) var(--vs-ease),color var(--vs-dur) var(--vs-ease)}
+
+/* 7 — Micro-interactions: gentle lift/press, no heavy zoom */
+@media(hover:hover){
+  .card:hover,article.card:hover{transform:translateY(-4px);box-shadow:var(--vs-shadow-2)}
+  .card img,article.card img{transition:transform 320ms var(--vs-ease)}
+  .card:hover img,article.card:hover img{transform:scale(1.02)}
+  .btn:hover,.vs-add:hover{transform:translateY(-2px)}
+  .vs-section-card:hover .vs-shop-now{letter-spacing:.32em;color:var(--vs-gold-soft)}
+  .vs-icon-btn:hover,#vs-bottom-nav button:hover{color:var(--vs-gold)}
+}
+.btn:active,.vs-add:active,.vs-fav-add:active,.vs-icon-btn:active,
+#vs-bottom-nav button:active{transform:scale(.98)}
+.vs-heart{transition:transform var(--vs-dur) var(--vs-ease)}
+.vs-heart.vs-pop{animation:vs-heart-pop 320ms var(--vs-ease)}
+@keyframes vs-heart-pop{40%{transform:scale(1.25)}}
+.vs-add.vs-added{background:var(--vs-gold)!important;color:#fff!important}
+:focus-visible{outline:2px solid var(--vs-gold);outline-offset:2px}
+::selection{background:var(--vs-gold-soft);color:var(--vs-ink)}
+
+/* 5 — Three.js hero canvas sits over the photo, under nothing clickable */
+#virsaHero{position:relative;overflow:hidden}
+#virsaHero .vs-three-hero{position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;opacity:0;transition:opacity 900ms ease}
+#virsaHero .vs-three-hero.vs-on{opacity:1}
+
+/* 6 — ScrollTrigger targets start visible; JS animates from hidden,
+   so no-JS / reduced-motion visitors always see full content */
+.vs-reveal{will-change:transform,opacity}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  #virsaHero .vs-three-hero{display:none}
+}
+
+/* Card text stays light on the charcoal card surface (30% colour) */
+.card,article.card{color:#eef1f4}
+.card h3,article.card h3{color:#fff}
+.card p,article.card p{color:#c7ced6}
+.card .price,article.card .price{color:var(--vs-gold-soft)!important}
+
+/* Menu drawer: names only, fully off-canvas when closed */
+#menu:not(.open){transform:translateX(calc(-100% - 32px))!important;visibility:hidden}
+#menu.open{visibility:visible}
+#menu .drawer-top,#menu .menu-card{font-size:var(--fs-sm)!important;letter-spacing:.14em}
+article.card .body .price{color:#e3c98c!important}
