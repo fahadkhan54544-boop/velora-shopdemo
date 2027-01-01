@@ -56,10 +56,12 @@
       });
     }
 
-    /* Reveal only what is visible on the home view; hidden section views
+    /* Rail (#hangerShowcase) is deliberately NOT a reveal target: it is
+       the main feature and must never sit at opacity 0 waiting for a
+       scroll trigger. Reveal only what is visible on the home view; hidden section views
        are left untouched so opening them never shows a blank panel. */
     var targets = [];
-    document.querySelectorAll('#hangerShowcase, #vs-section-cards .vs-section-card, #vs-footer')
+    document.querySelectorAll('#vs-section-cards .vs-section-card, #vs-footer')
       .forEach(function (el) { if (el.offsetParent !== null) targets.push(el); });
     targets.forEach(function (el) {
       el.classList.add('vs-reveal');
